@@ -158,6 +158,9 @@ export default function SupportPage() {
             <Link href="/" className="text-accent hover:text-foreground transition-colors">
               Visit the SqlMate homepage
             </Link>
+            <Link href="/release-notes" className="text-accent hover:text-foreground transition-colors">
+              Read the release notes
+            </Link>
             <Link href="/privacy" className="text-accent hover:text-foreground transition-colors">
               Read the privacy policy
             </Link>

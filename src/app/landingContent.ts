@@ -38,7 +38,7 @@ export const faqs = [
   },
   {
     question: "Which databases can I connect to?",
-    answer: "sqlMate supports PostgreSQL, MySQL, and SQLite. Connect to a database server or open a local SQLite file, then browse tables and write SQL in the same workspace.",
+    answer: "sqlMate supports PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB. Connect to a database server or open a local SQLite or DuckDB file, then browse tables and write SQL in the same workspace. Microsoft SQL Server and ClickHouse are available as read-only previews.",
   },
   {
     question: "How are table edits saved?",
