@@ -47,14 +47,14 @@ The build fetches Geist fonts from Google Fonts and requires network access.
 ## Hostinger upload
 
 1. Run `npm run build`.
-2. Upload the **contents** of `out/` to the website document root, including `_next/`, `support/`, `privacy/`, and image assets. Do not delete the existing `downloads/` directory; the release workflow owns its versioned installers and manifest.
+2. Upload the **contents** of `out/` to the website document root, including `_next/`, `release-notes/`, `support/`, `privacy/`, and image assets. Do not delete the existing `downloads/` directory; the release workflow owns its versioned installers and manifest.
 3. Confirm that `/downloads/website-downloads.json` points to the latest published release.
-4. Check each real installer link, both secondary pages, and download telemetry after upload.
+4. Check each real installer link, the secondary pages, and download telemetry after upload.
 
 The Next.js `start` script is not used for this static export. Preview the exported site with a static HTTP server when testing the Hostinger build locally.
 
 ## Structure
 
-`src/app/page.tsx` assembles the landing sections from `src/app/landing/`. `landing/landing.css` owns the landing design. `downloads.ts` is the installer configuration. `landingContent.ts` supplies the FAQ content and matching structured data. Download telemetry uses the existing first-party telemetry service; it never blocks the installer request.
+`src/app/page.tsx` assembles the landing sections from `src/app/landing/`. `landing/landing.css` owns the landing design. `downloads.ts` is the installer configuration. `landingContent.ts` supplies the FAQ content and matching structured data. `releaseNotes.ts` supplies the Release Notes page; add each new release at the top. Download telemetry uses the existing first-party telemetry service; it never blocks the installer request.
 
 The product preview uses the real screenshot in `public/main_interface.png`. Design references and browser captures are in `design-review/`; the final visual verification is recorded in `design-qa.md`.
