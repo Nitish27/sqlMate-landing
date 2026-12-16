@@ -30,7 +30,7 @@ test("TablePlus alternative FAQ describes supported capabilities without claimin
   const answer = faqs.find(({ question }) => question === "Is sqlMate a TablePlus alternative?")?.answer;
   assert.ok(answer);
   assert.match(answer, /free, open-source/i);
-  assert.match(answer, /PostgreSQL, MySQL, and SQLite/);
+  assert.match(answer, /PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB/);
   assert.match(answer, /Features differ between apps/);
 });
 
