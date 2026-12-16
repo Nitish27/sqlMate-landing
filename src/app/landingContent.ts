@@ -34,7 +34,7 @@ export const faqs = [
   },
   {
     question: "Is sqlMate a TablePlus alternative?",
-    answer: "Yes. sqlMate is a free, open-source SQL client for macOS and Windows. It supports PostgreSQL, MySQL, and SQLite, with saved queries, read-only comparisons, and staged row edits. Features differ between apps, so check that it fits your workflow before switching.",
+    answer: "Yes. sqlMate is a free, open-source SQL client for macOS and Windows. It supports PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB, with saved queries, read-only comparisons, staged row edits, and a table structure editor. Features differ between apps, so check that it fits your workflow before switching.",
   },
   {
     question: "Which databases can I connect to?",
@@ -42,7 +42,7 @@ export const faqs = [
   },
   {
     question: "How are table edits saved?",
-    answer: "Row edits are staged instead of written immediately. Review your pending changes before committing them together. Safe mode blocks writes entirely.",
+    answer: "Row edits are staged instead of written immediately. Review your pending changes before committing them together. Table structure changes work the same way: the SQL is shown before anything runs. Safe mode blocks writes entirely.",
   },
   {
     question: "Can I compare two databases?",

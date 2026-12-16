@@ -23,6 +23,36 @@ interface Release {
 /** Newest first. */
 export const releases: Release[] = [
   {
+    version: "0.22.0",
+    date: "December 2026",
+    summary: "You can now create tables and change their structure in sqlMate, on PostgreSQL, MySQL, MariaDB, SQLite and DuckDB.",
+    sections: [
+      {
+        title: "New",
+        items: [
+          { title: "Edit table structure", text: "In a table's Structure view, rename, add, drop or change columns, set the primary key, and add or drop indexes and foreign keys. Changes wait in a footer that shows the exact SQL, and nothing runs until you apply it." },
+          { title: "Create tables", text: "Select + next to the object search in the sidebar. Name the table, add its columns, primary key, indexes and foreign keys, check the `CREATE TABLE` statement, then create it." },
+        ],
+      },
+      {
+        title: "How changes are applied",
+        items: [
+          { title: "Your safety setting applies", text: "With “Confirm queries & writes” you review the SQL first. Dropping a column, index, key or primary key always asks again. Read-only connections show the structure without editing." },
+          { title: "Nothing is applied over someone else’s change", text: "sqlMate reads the table again before applying. If it changed since you started editing, nothing is applied." },
+          { title: "All or nothing", text: "PostgreSQL, SQLite and DuckDB apply all changes in one transaction. MySQL and MariaDB apply them as one `ALTER TABLE` statement, which cannot be undone once it has run." },
+          { title: "No long waits", text: "On PostgreSQL, MySQL and MariaDB, if another session is holding the table, sqlMate stops after five seconds instead of waiting." },
+        ],
+      },
+      {
+        title: "Limits",
+        items: [
+          { title: "SQLite", text: "You can create tables, add, rename and drop columns, and add and drop indexes. Other changes need SQLite to rebuild the table, which sqlMate does not do yet. They are shown as unavailable, with the reason." },
+          { title: "DuckDB", text: "DuckDB cannot add or drop foreign keys on an existing table, or drop a primary key. It cannot rename, drop or change the type of a column while the table has an index: drop the indexes in the same change and add them again afterwards." },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.21.0",
     date: "December 2026",
     summary: "This release fixes several problems that could save or export wrong data, gives every query tab its own transactions, and makes DuckDB files fully editable. It includes everything since 0.18.0. Versions 0.19.0 and 0.19.1 were not released separately.",
