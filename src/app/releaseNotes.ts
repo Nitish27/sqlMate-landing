@@ -23,6 +23,40 @@ interface Release {
 /** Newest first. */
 export const releases: Release[] = [
   {
+    version: "0.23.0",
+    date: "December 2026",
+    summary: "sqlMate now connects to Redis and Valkey. It also connects over SSH to servers your computer already trusts without asking again, and shows one schema at a time in the sidebar.",
+    sections: [
+      {
+        title: "New: Redis and Valkey",
+        items: [
+          { title: "Connect", text: "Choose Redis in the connection picker, or paste a `redis://` or `rediss://` URL. sqlMate works with Redis 6.0 and later and with Valkey, on a single server. Sign in with a password, and a username if the server uses ACL users. With TLS, the server certificate is always checked, against your own CA file or the certificates your system trusts. SSH tunnels work too, but not together with TLS yet." },
+          { title: "Browse keys", text: "The sidebar lists the databases and how many keys each holds. Select one to open its keys tab. Keys load a page at a time with `SCAN`, never with `KEYS`. Filter by a pattern such as `user:*` and by type. Select a key to see its value: strings as text, JSON or hex; hashes, lists, sets and sorted sets as tables; streams as entries." },
+          { title: "Edit keys", text: "Edit strings, hash fields, list items, set members and sorted-set scores, then select Save. The edits to a key are saved together, and only if nobody changed the key since you loaded it. Otherwise your edits are kept and sqlMate asks you to reload. Create keys with New key; rename, delete, or set a time to live from the value panel. Renaming never overwrites an existing key, and deleting always asks first." },
+          { title: "Console", text: "A query tab on a Redis connection is a console. Type one command per line and press `Cmd+Enter` (`Ctrl+Enter` on Windows) to run it. Replies print the way `redis-cli` prints them, and commands are saved in query history. A command that waits, such as `BLPOP`, can be stopped." },
+          { title: "Your safety setting applies", text: "Commands that only read run in every mode. Commands that change data follow the connection’s setting: “Read-only” blocks them, “Confirm queries & writes” shows the command first, and “No confirmation” runs it. `KEYS` always asks first, because it can stall a large server." },
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          { title: "SSH servers you already trust connect without a fingerprint step", text: "If `~/.ssh/known_hosts` has the server’s key, as it does after you have connected with `ssh`, sqlMate trusts it without asking. For a new server, sqlMate shows its key and you choose Trust this key. A fingerprint from your administrator can now be for any of the server’s keys (Ed25519, ECDSA or RSA). Before, only one key type could match. A server whose key changed is still blocked. Saved connections keep their key and need no new review." },
+          { title: "One schema at a time in the sidebar", text: "On PostgreSQL, SQL Server and DuckDB, the sidebar shows one schema, chosen at its bottom, with plain table names. It starts on `public` (`dbo` on SQL Server, `main` on DuckDB) and remembers your choice for each connection. Choose All schemas for the full list. Search still finds tables in every schema. Databases with many internal tables, such as TimescaleDB’s, no longer bury your own tables." },
+        ],
+      },
+      {
+        title: "Limits",
+        items: [
+          { title: "Redis Cluster and Sentinel", text: "These are not supported." },
+          { title: "TLS and SSH together", text: "Not supported yet for Redis: the tunnel ends on your computer, so the server certificate cannot be checked." },
+          { title: "Value panel", text: "Streams, binary strings and strings over 512 KB cannot be edited there; use the console. Types added by Redis modules cannot be viewed yet." },
+          { title: "Console", text: "`SELECT`, transactions (`MULTI`, `EXEC`, `WATCH`), `SUBSCRIBE` and other streaming commands, `MONITOR`, and commands that change the console’s connection (`AUTH`, `HELLO`, `RESET`, `QUIT`) are not available. Each console keeps the database it was opened on." },
+          { title: "Other tools", text: "The AI Assistant, Schema Compare, Data Compare and the Relationship Map do not support Redis." },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.22.0",
     date: "December 2026",
     summary: "You can now create tables and change their structure in sqlMate, on PostgreSQL, MySQL, MariaDB, SQLite and DuckDB.",
