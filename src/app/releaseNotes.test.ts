@@ -31,3 +31,9 @@ test("0.21.0 warns about the data problems of earlier versions first", () => {
   assert.ok(release);
   assert.equal(release.sections[0].title, "Please check your data");
 });
+
+test("0.24.0 is the newest release and introduces MongoDB first", () => {
+  const [newest] = releases;
+  assert.equal(newest.version, "0.24.0");
+  assert.equal(newest.sections[0].title, "New: MongoDB");
+});

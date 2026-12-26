@@ -34,11 +34,11 @@ export const faqs = [
   },
   {
     question: "Is sqlMate a TablePlus alternative?",
-    answer: "Yes. sqlMate is a free, open-source SQL client for macOS and Windows. It supports PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB, with saved queries, read-only comparisons, staged row edits, and a table structure editor. Features differ between apps, so check that it fits your workflow before switching.",
+    answer: "Yes. sqlMate is a free, open-source SQL client for macOS and Windows. It supports PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, Redis, and MongoDB, with saved queries, read-only comparisons, staged row edits, a table structure editor, a Redis key browser, and a MongoDB document editor. Features differ between apps, so check that it fits your workflow before switching.",
   },
   {
     question: "Which databases can I connect to?",
-    answer: "sqlMate supports PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB. Connect to a database server or open a local SQLite or DuckDB file, then browse tables and write SQL in the same workspace. Microsoft SQL Server and ClickHouse are available as read-only previews.",
+    answer: "sqlMate supports PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB. Connect to a database server or open a local SQLite or DuckDB file, then browse tables and write SQL in the same workspace. It also connects to Redis 6.0 and later and to Valkey: browse and edit keys, or run commands in a console. And to MongoDB 4.4 and later, including Atlas: browse and edit documents, run shell statements in a console, and export to JSON or CSV. Microsoft SQL Server and ClickHouse are available as read-only previews.",
   },
   {
     question: "How are table edits saved?",

@@ -23,6 +23,77 @@ interface Release {
 /** Newest first. */
 export const releases: Release[] = [
   {
+    version: "0.24.0",
+    date: "December 2026",
+    summary: "sqlMate now connects to MongoDB: browse collections, edit documents with a check that nobody changed them first, run shell statements in a console, and export to JSON or CSV.",
+    sections: [
+      {
+        title: "New: MongoDB",
+        items: [
+          { title: "Connect", text: "Choose MongoDB in the connection picker, or paste a `mongodb://` or `mongodb+srv://` URL. sqlMate works with MongoDB 4.4 and later: a single server, a replica set, or a sharded cluster, including MongoDB Atlas. Enter one host, a list such as `h1:27017,h2:27017`, or an SRV name. Sign in with a username and password (SCRAM), an X.509 client certificate, or LDAP, which requires TLS. With TLS, the server certificate is always checked, against the certificates your system trusts or your own CA file. Bulk import accepts MongoDB URLs too." },
+          { title: "SSH", text: "The default Replica set route passes every connection through the SSH server, so sqlMate finds all members, follows a failover, and can check TLS certificates against each member’s real name. Single host forwards one port to the first host, with no failover and no TLS. SRV records are looked up on your computer, so Atlas works through a bastion." },
+          { title: "Browse", text: "The sidebar lists databases and collections, with badges for views, time series, capped collections and GridFS buckets. Opening a collection opens a Documents tab with Filter, Sort and Projection boxes in MongoDB shell syntax, plus a filter builder if you prefer fields and operators. Switch between Grid, JSON and Tree views. Values keep their BSON types: a 64-bit integer is never rounded, and `2.0` stays a double." },
+          { title: "Edit", text: "Change values, types and fields in any view, and insert, clone or delete documents. Changes wait in the footer, which shows the exact `updateOne`, `insertMany` or `deleteMany` that will run. Each update applies only if the fields you changed still hold the values you loaded. If someone else changed them, sqlMate shows both versions and lets you reload, or overwrite just your fields." },
+          { title: "Console", text: "A query tab on a MongoDB connection is a console for MongoDB shell statements: `show dbs`, `use`, `db.orders.find({ status: \"open\" }).sort({ total: -1 })`, `aggregate`, the insert, update, delete and index methods, `db.runCommand`, and more. Press `Cmd+Enter` (`Ctrl+Enter` on Windows) to run the statement at the cursor. Finds and aggregates show 50 documents at a time with More, and a find can open in the Documents tab. Stop ends a running statement on the server." },
+          { title: "Export", text: "Export in the Documents tab or on a console find writes every document the filter returns, with its sort and projection, to a file. Choose a JSON array or JSON Lines (the `mongoexport` format), both in canonical Extended JSON so types survive, or CSV with the columns you choose. Large collections are written as they arrive, and a stopped export leaves no file." },
+          { title: "Your safety setting applies", text: "Reads run in every mode. Changes follow the connection’s setting: “Read-only” blocks them, “Confirm queries & writes” shows them first, and “No confirmation” runs them. Deleting documents, emptying or dropping a collection, and dropping a database always ask first." },
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          { title: "Editing a saved connection says what an empty Password box does", text: "If the password is in your keychain, leaving the box empty keeps it. If it isn’t saved, the box says so, so a connection test doesn’t fail with a confusing sign-in error." },
+          { title: "Bulk import names each engine", text: "Redis URLs were listed as “MySQL / MariaDB” in the review step. Each row now shows the right engine." },
+        ],
+      },
+      {
+        title: "Limits",
+        items: [
+          { title: "Not supported yet", text: "Managing indexes and explain plans, an aggregation pipeline editor, importing documents, a GridFS file browser, change streams, transactions in the console, AWS IAM, OIDC and Kerberos sign-in, encrypted client keys, and decrypting encrypted fields." },
+          { title: "Read-only", text: "Views, GridFS buckets, system collections, encrypted fields, and pages loaded with a projection. On time-series collections, Attempt edit allows inserts and deletes only, because MongoDB refuses updates to a time-series document found by `_id`." },
+          { title: "Field names that are whole numbers", text: "Names such as `\"2024\"` must come before other fields in what you type, so they cannot follow another field in a sort yet. Objects that mix them with other fields are edited one field at a time." },
+          { title: "Console", text: "The console runs statements, not JavaScript programs: variables, functions and loops are refused, with the line and the reason." },
+          { title: "Compatible services", text: "Amazon DocumentDB, Azure Cosmos DB for MongoDB, FerretDB and similar services are not blocked, but what they lack fails with their own error." },
+          { title: "Other tools", text: "The AI Assistant, Schema Compare, Data Compare and the Relationship Map do not support MongoDB." },
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.23.0",
+    date: "December 2026",
+    summary: "sqlMate now connects to Redis and Valkey. It also connects over SSH to servers your computer already trusts without asking again, and shows one schema at a time in the sidebar.",
+    sections: [
+      {
+        title: "New: Redis and Valkey",
+        items: [
+          { title: "Connect", text: "Choose Redis in the connection picker, or paste a `redis://` or `rediss://` URL. sqlMate works with Redis 6.0 and later and with Valkey, on a single server. Sign in with a password, and a username if the server uses ACL users. With TLS, the server certificate is always checked, against your own CA file or the certificates your system trusts. SSH tunnels work too, but not together with TLS yet." },
+          { title: "Browse keys", text: "The sidebar lists the databases and how many keys each holds. Select one to open its keys tab. Keys load a page at a time with `SCAN`, never with `KEYS`. Filter by a pattern such as `user:*` and by type. Select a key to see its value: strings as text, JSON or hex; hashes, lists, sets and sorted sets as tables; streams as entries." },
+          { title: "Edit keys", text: "Edit strings, hash fields, list items, set members and sorted-set scores, then select Save. The edits to a key are saved together, and only if nobody changed the key since you loaded it. Otherwise your edits are kept and sqlMate asks you to reload. Create keys with New key; rename, delete, or set a time to live from the value panel. Renaming never overwrites an existing key, and deleting always asks first." },
+          { title: "Console", text: "A query tab on a Redis connection is a console. Type one command per line and press `Cmd+Enter` (`Ctrl+Enter` on Windows) to run it. Replies print the way `redis-cli` prints them, and commands are saved in query history. A command that waits, such as `BLPOP`, can be stopped." },
+          { title: "Your safety setting applies", text: "Commands that only read run in every mode. Commands that change data follow the connection’s setting: “Read-only” blocks them, “Confirm queries & writes” shows the command first, and “No confirmation” runs it. `KEYS` always asks first, because it can stall a large server." },
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          { title: "SSH servers you already trust connect without a fingerprint step", text: "If `~/.ssh/known_hosts` has the server’s key, as it does after you have connected with `ssh`, sqlMate trusts it without asking. For a new server, sqlMate shows its key and you choose Trust this key. A fingerprint from your administrator can now be for any of the server’s keys (Ed25519, ECDSA or RSA). Before, only one key type could match. A server whose key changed is still blocked. Saved connections keep their key and need no new review." },
+          { title: "One schema at a time in the sidebar", text: "On PostgreSQL, SQL Server and DuckDB, the sidebar shows one schema, chosen at its bottom, with plain table names. It starts on `public` (`dbo` on SQL Server, `main` on DuckDB) and remembers your choice for each connection. Choose All schemas for the full list. Search still finds tables in every schema. Databases with many internal tables, such as TimescaleDB’s, no longer bury your own tables." },
+        ],
+      },
+      {
+        title: "Limits",
+        items: [
+          { title: "Redis Cluster and Sentinel", text: "These are not supported." },
+          { title: "TLS and SSH together", text: "Not supported yet for Redis: the tunnel ends on your computer, so the server certificate cannot be checked." },
+          { title: "Value panel", text: "Streams, binary strings and strings over 512 KB cannot be edited there; use the console. Types added by Redis modules cannot be viewed yet." },
+          { title: "Console", text: "`SELECT`, transactions (`MULTI`, `EXEC`, `WATCH`), `SUBSCRIBE` and other streaming commands, `MONITOR`, and commands that change the console’s connection (`AUTH`, `HELLO`, `RESET`, `QUIT`) are not available. Each console keeps the database it was opened on." },
+          { title: "Other tools", text: "The AI Assistant, Schema Compare, Data Compare and the Relationship Map do not support Redis." },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.22.0",
     date: "December 2026",
     summary: "You can now create tables and change their structure in sqlMate, on PostgreSQL, MySQL, MariaDB, SQLite and DuckDB.",
