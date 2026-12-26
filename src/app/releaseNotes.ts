@@ -23,6 +23,43 @@ interface Release {
 /** Newest first. */
 export const releases: Release[] = [
   {
+    version: "0.24.0",
+    date: "December 2026",
+    summary: "sqlMate now connects to MongoDB: browse collections, edit documents with a check that nobody changed them first, run shell statements in a console, and export to JSON or CSV.",
+    sections: [
+      {
+        title: "New: MongoDB",
+        items: [
+          { title: "Connect", text: "Choose MongoDB in the connection picker, or paste a `mongodb://` or `mongodb+srv://` URL. sqlMate works with MongoDB 4.4 and later: a single server, a replica set, or a sharded cluster, including MongoDB Atlas. Enter one host, a list such as `h1:27017,h2:27017`, or an SRV name. Sign in with a username and password (SCRAM), an X.509 client certificate, or LDAP, which requires TLS. With TLS, the server certificate is always checked, against the certificates your system trusts or your own CA file. Bulk import accepts MongoDB URLs too." },
+          { title: "SSH", text: "The default Replica set route passes every connection through the SSH server, so sqlMate finds all members, follows a failover, and can check TLS certificates against each member’s real name. Single host forwards one port to the first host, with no failover and no TLS. SRV records are looked up on your computer, so Atlas works through a bastion." },
+          { title: "Browse", text: "The sidebar lists databases and collections, with badges for views, time series, capped collections and GridFS buckets. Opening a collection opens a Documents tab with Filter, Sort and Projection boxes in MongoDB shell syntax, plus a filter builder if you prefer fields and operators. Switch between Grid, JSON and Tree views. Values keep their BSON types: a 64-bit integer is never rounded, and `2.0` stays a double." },
+          { title: "Edit", text: "Change values, types and fields in any view, and insert, clone or delete documents. Changes wait in the footer, which shows the exact `updateOne`, `insertMany` or `deleteMany` that will run. Each update applies only if the fields you changed still hold the values you loaded. If someone else changed them, sqlMate shows both versions and lets you reload, or overwrite just your fields." },
+          { title: "Console", text: "A query tab on a MongoDB connection is a console for MongoDB shell statements: `show dbs`, `use`, `db.orders.find({ status: \"open\" }).sort({ total: -1 })`, `aggregate`, the insert, update, delete and index methods, `db.runCommand`, and more. Press `Cmd+Enter` (`Ctrl+Enter` on Windows) to run the statement at the cursor. Finds and aggregates show 50 documents at a time with More, and a find can open in the Documents tab. Stop ends a running statement on the server." },
+          { title: "Export", text: "Export in the Documents tab or on a console find writes every document the filter returns, with its sort and projection, to a file. Choose a JSON array or JSON Lines (the `mongoexport` format), both in canonical Extended JSON so types survive, or CSV with the columns you choose. Large collections are written as they arrive, and a stopped export leaves no file." },
+          { title: "Your safety setting applies", text: "Reads run in every mode. Changes follow the connection’s setting: “Read-only” blocks them, “Confirm queries & writes” shows them first, and “No confirmation” runs them. Deleting documents, emptying or dropping a collection, and dropping a database always ask first." },
+        ],
+      },
+      {
+        title: "Improved",
+        items: [
+          { title: "Editing a saved connection says what an empty Password box does", text: "If the password is in your keychain, leaving the box empty keeps it. If it isn’t saved, the box says so, so a connection test doesn’t fail with a confusing sign-in error." },
+          { title: "Bulk import names each engine", text: "Redis URLs were listed as “MySQL / MariaDB” in the review step. Each row now shows the right engine." },
+        ],
+      },
+      {
+        title: "Limits",
+        items: [
+          { title: "Not supported yet", text: "Managing indexes and explain plans, an aggregation pipeline editor, importing documents, a GridFS file browser, change streams, transactions in the console, AWS IAM, OIDC and Kerberos sign-in, encrypted client keys, and decrypting encrypted fields." },
+          { title: "Read-only", text: "Views, GridFS buckets, system collections, encrypted fields, and pages loaded with a projection. On time-series collections, Attempt edit allows inserts and deletes only, because MongoDB refuses updates to a time-series document found by `_id`." },
+          { title: "Field names that are whole numbers", text: "Names such as `\"2024\"` must come before other fields in what you type, so they cannot follow another field in a sort yet. Objects that mix them with other fields are edited one field at a time." },
+          { title: "Console", text: "The console runs statements, not JavaScript programs: variables, functions and loops are refused, with the line and the reason." },
+          { title: "Compatible services", text: "Amazon DocumentDB, Azure Cosmos DB for MongoDB, FerretDB and similar services are not blocked, but what they lack fails with their own error." },
+          { title: "Other tools", text: "The AI Assistant, Schema Compare, Data Compare and the Relationship Map do not support MongoDB." },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.23.0",
     date: "December 2026",
     summary: "sqlMate now connects to Redis and Valkey. It also connects over SSH to servers your computer already trusts without asking again, and shows one schema at a time in the sidebar.",

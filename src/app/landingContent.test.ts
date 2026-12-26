@@ -30,15 +30,16 @@ test("TablePlus alternative FAQ describes supported capabilities without claimin
   const answer = faqs.find(({ question }) => question === "Is sqlMate a TablePlus alternative?")?.answer;
   assert.ok(answer);
   assert.match(answer, /free, open-source/i);
-  assert.match(answer, /PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, and Redis/);
+  assert.match(answer, /PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, Redis, and MongoDB/);
   assert.match(answer, /Features differ between apps/);
 });
 
-test("databases FAQ names Redis and Valkey and keeps the previews read-only", () => {
+test("databases FAQ names Redis, Valkey and MongoDB and keeps the previews read-only", () => {
   const answer = faqs.find(({ question }) => question === "Which databases can I connect to?")?.answer;
   assert.ok(answer);
   assert.match(answer, /Redis 6\.0 and later/);
   assert.match(answer, /Valkey/);
+  assert.match(answer, /MongoDB 4\.4 and later/);
   assert.match(answer, /SQL Server and ClickHouse are available as read-only previews/);
 });
 
