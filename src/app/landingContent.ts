@@ -1,3 +1,5 @@
+import { fullSqlEngineList } from "./engines.ts";
+
 export const GITHUB_URL = "https://github.com/Nitish27/sqlMate";
 
 export const featureHighlights = [
@@ -38,7 +40,7 @@ export const faqs = [
   },
   {
     question: "Which databases can I connect to?",
-    answer: "sqlMate supports PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB. Connect to a database server or open a local SQLite or DuckDB file, then browse tables and write SQL in the same workspace. It also connects to Redis 6.0 and later and to Valkey: browse and edit keys, or run commands in a console. And to MongoDB 4.4 and later, including Atlas: browse and edit documents, run shell statements in a console, and export to JSON or CSV. Microsoft SQL Server and ClickHouse are available as read-only previews.",
+    answer: `sqlMate supports ${fullSqlEngineList()}. Connect to a database server or open a local SQLite or DuckDB file, then browse tables and write SQL in the same workspace. It also connects to Redis 6.0 and later and to Valkey: browse and edit keys, or run commands in a console. And to MongoDB 4.4 and later, including Atlas: browse and edit documents, run shell statements in a console, and export to JSON or CSV. Microsoft SQL Server and ClickHouse are available as read-only previews.`,
   },
   {
     question: "How are table edits saved?",

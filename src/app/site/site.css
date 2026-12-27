@@ -445,3 +445,68 @@ body:has(> .site) { background: #ffffff; }
 
 .site .page-links { display: grid; gap: var(--space-2); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
 .site .page-body .page-links { margin-top: 0; }
+
+/* ---------- Home: bands and data tables ---------- */
+
+.site .band { border-top: 1px solid var(--rule); background: var(--surface); }
+.site .band + .band { background: var(--bg); }
+.site .band-inner { padding-block: var(--space-8) var(--space-7); }
+.site .band-intro { max-width: 40rem; margin-top: var(--space-3); color: var(--muted); font-size: 17px; line-height: 1.5; }
+.site .band-intro strong { color: var(--text); font-weight: 600; }
+
+.site .data-table {
+  margin-top: 28px;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-l);
+  background: var(--bg);
+}
+
+.site .data-table-scroll { position: relative; overflow-x: auto; }
+.site .data-table table { font-size: 15px; font-variant-numeric: tabular-nums; }
+.site .data-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.site .data-table tbody tr:hover :is(th, td) { background: var(--accent-subtle); }
+.site .data-table tbody th { font-weight: 600; font-size: 15px; letter-spacing: 0; }
+.site .engine-table { min-width: 760px; }
+.site .safety-table { min-width: 720px; }
+.site .safety-table :is(th, td) { padding: 12px 14px; }
+.site .safety-table thead th:first-child { width: 28%; }
+
+/* Below 640 px the first column stays put while the rest scrolls. */
+@media (max-width: 639px) {
+  .site .data-table :is(thead, tbody) th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    border-right: 1px solid var(--rule);
+    background: var(--bg);
+  }
+
+  .site .data-table thead th:first-child { background: var(--surface); }
+}
+
+.site .data-table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding: 8px 12px;
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.site .tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-s);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+
+.site .section-note { max-width: 62ch; margin-top: var(--space-4); color: var(--muted); font-size: 15px; }

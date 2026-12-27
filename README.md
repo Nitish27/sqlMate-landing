@@ -48,7 +48,8 @@ The site uses each visitor's system fonts, so the build loads no web fonts and n
 
 1. Wait until the release workflow has published `/downloads/website-downloads.json` for the new version.
 2. Run `npm run sync-release`. It rewrites `src/app/currentRelease.ts` from the live manifest and refuses a manifest that is invalid, older than the current file, or without sizes, checksums and publish time. `npm run sync-release -- --from <file>` reads a local copy instead.
-3. Commit the change, then build and upload as below.
+3. Run `npm test`. With the sqlMate repository checked out next to this one, `engines.test.ts` compares the engine table in `src/app/engines.ts` with the app's own flags. Then it fails until `checkedAgainst` in that file names the new version: check each row's wording against the release (new engines, changed limits), then update it. The safety table in `src/app/safety.ts` is checked the same way against the app's labels.
+4. Commit the change, then build and upload as below.
 
 ## Hostinger upload
 
