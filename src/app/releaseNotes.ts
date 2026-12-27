@@ -141,7 +141,7 @@ export const releases: Release[] = [
       {
         title: "New",
         items: [
-          { title: "Transactions in each query tab", text: "`BEGIN`, `COMMIT`, `ROLLBACK`, temporary tables and session settings now work as they do in your database's own client. This covers PostgreSQL, MySQL, MariaDB, SQLite and DuckDB. A tab with an open transaction is marked, and SqlMate asks what to do with it before you close the tab, disconnect or quit." },
+          { title: "Transactions in each query tab", text: "`BEGIN`, `COMMIT`, `ROLLBACK`, temporary tables and session settings now work as they do in your database's own client. This covers PostgreSQL, MySQL, MariaDB, SQLite and DuckDB. A tab with an open transaction is marked, and sqlMate asks what to do with it before you close the tab, disconnect or quit." },
           { title: "Full DuckDB support", text: "Run any SQL, filter and edit rows, and view query plans. Import CSV and SQL files, and export tables as CSV, JSON, SQL or Parquet. Schema Compare, Data Compare and the Relationship Map do not support DuckDB yet." },
           { title: "ClickHouse (read-only preview)", text: "Browse tables and views, run `SELECT` queries, and chart or export the results. Connections use verified HTTPS and need an account with `readonly = 1`." },
           { title: "More ways to sign in over SSH", text: "Use a private key that has a passphrase, or the keys in your SSH agent. A tunnel reconnects after its SSH session ends. Server fingerprints you already trusted stay valid." },

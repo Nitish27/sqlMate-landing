@@ -11,7 +11,7 @@ export function HeroSection() {
       <div className="hero-copy">
         <p className="hero-eyebrow"><span className="status-dot" /> The free, open-source SQL client</p>
         <h1 id="hero-title">Work with data.<br /><span>Stay in control.</span></h1>
-        <p className="hero-description">Query, explore, and compare PostgreSQL, MySQL, and SQLite in one focused desktop app. Your databases stay yours.</p>
+        <p className="hero-description">Query, explore, and edit PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, Redis, and MongoDB in one focused desktop app. Your databases stay yours.</p>
         <DownloadActions location="hero" />
         <a href={GITHUB_URL} className="github-link"><Github size={18} aria-hidden="true" /> Explore the source <ArrowRight size={16} aria-hidden="true" /></a>
       </div>

@@ -26,19 +26,17 @@ export const metadata: Metadata = {
     template: "%s | sqlMate",
   },
   description:
-    "Free, open-source SQL client for macOS and Windows. Query PostgreSQL, MySQL, and SQLite, explore tables, and compare schemas in one desktop app.",
+    "Free, open-source database client for macOS and Windows. PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, Redis, and MongoDB, with read-only previews of SQL Server and ClickHouse. It shows the SQL before anything changes.",
   keywords: [
     "sql client",
     "database client",
     "database gui",
     "macOS sql client",
     "Windows sql client",
-    "native sql editor",
     "postgresql client",
     "mysql client",
     "sqlite browser",
     "ai sql",
-    "SqlMate",
   ],
   authors: [{ name: "Nitish", url: "https://github.com/Nitish27" }],
   creator: "Nitish",
@@ -53,7 +51,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "SqlMate",
+    siteName: "sqlMate",
     locale: "en_US",
   },
   twitter: {
