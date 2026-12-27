@@ -7,11 +7,13 @@ import { fileURLToPath } from "node:url";
 import { findCopyProblems } from "./copyRules.ts";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
+// These files name the mistakes they look for.
+const rulesFiles = ["copyRules.ts", "builtPages.ts"];
 
 const sources = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
   const path = join(dir, entry.name);
   if (entry.isDirectory()) return sources(path);
-  return /\.tsx?$/.test(entry.name) && !entry.name.endsWith(".test.ts") && entry.name !== "copyRules.ts" ? [path] : [];
+  return /\.tsx?$/.test(entry.name) && !entry.name.endsWith(".test.ts") && !rulesFiles.includes(entry.name) ? [path] : [];
 });
 
 test("the rules catch what they are meant to catch", () => {

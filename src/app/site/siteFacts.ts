@@ -1,0 +1,22 @@
+import { currentRelease } from "../currentRelease";
+import { formatReleaseDate } from "../formatting";
+import { GITHUB_URL } from "../landingContent";
+
+export { GITHUB_URL };
+
+export const links = {
+  github: GITHUB_URL,
+  issues: `${GITHUB_URL}/issues`,
+  newIssue: `${GITHUB_URL}/issues/new`,
+  license: `${GITHUB_URL}/blob/main/LICENSE`,
+};
+
+/** Who signs the site. City and start year come from the owner before launch (the built-page check refuses the placeholders from Task 7.2). */
+export const maker = {
+  name: "Nitish",
+  github: "https://github.com/Nitish27",
+  city: "[city]",
+  since: "[year]",
+};
+
+export const releaseLine = `Version ${currentRelease.version}, released ${formatReleaseDate(currentRelease.publishedAt.slice(0, 10))}.`;

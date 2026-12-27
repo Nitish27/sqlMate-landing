@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --experimental-strip-types --test src/app/*.test.ts",
-    "sync-release": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-current-release.mjs"
+    "sync-release": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-current-release.mjs",
+    "check:pages": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-built-pages.ts out"
   },
   "dependencies": {
     "framer-motion": "^12.34.3",
