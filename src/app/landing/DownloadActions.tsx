@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SiApple } from "react-icons/si";
 import { PiWindowsLogoFill } from "react-icons/pi";
 
-import { downloads, getDownloadsFromManifest, type DownloadArtifact } from "../downloads";
+import { type DownloadArtifact } from "../downloads";
+import { useDownloads } from "../site/useDownloads";
 import { TrackedDownloadLink } from "../TrackedDownloadLink";
 import { UpdatesSignup } from "./UpdatesSignup";
 
@@ -15,21 +16,8 @@ interface DownloadActionsProps {
 
 export function DownloadActions({ location }: DownloadActionsProps) {
   const [requestedDownload, setRequestedDownload] = useState<DownloadArtifact | null>(null);
-  const [currentDownloads, setCurrentDownloads] = useState(downloads);
+  const currentDownloads = useDownloads();
   const isDownloadSection = location === "download";
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`/downloads/website-downloads.json?t=${Date.now()}`, { cache: "no-store", signal: controller.signal })
-      .then((response) => response.ok ? response.json() : null)
-      .then((manifest: unknown) => {
-        if (!controller.signal.aborted) setCurrentDownloads(getDownloadsFromManifest(manifest, downloads));
-      })
-      .catch(() => {
-        // The signed GitHub release remains available if Hostinger is unreachable.
-      });
-    return () => controller.abort();
-  }, []);
 
   return (
     <div className={`download-actions ${isDownloadSection ? "download-actions-full" : "download-actions-hero"}`}>
