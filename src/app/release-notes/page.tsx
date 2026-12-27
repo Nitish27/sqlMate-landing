@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Sparkles } from "lucide-react";
 import { RELEASES_URL, releases } from "../releaseNotes";
+import { formatReleaseDate } from "../formatting";
 import { ThemeToggle } from "../ThemeToggle";
 
 const pageTitle = "Release Notes";
@@ -83,7 +84,7 @@ export default function ReleaseNotesPage() {
           <article key={version} id={`v${version}`} className="mt-14" aria-labelledby={`v${version}-title`}>
             <div className="max-w-3xl">
               <h2 id={`v${version}-title`} className="text-3xl font-bold tracking-tight">sqlMate {version}</h2>
-              <p className="text-text-muted mt-2">{date}</p>
+              <p className="text-text-muted mt-2"><time dateTime={date}>{formatReleaseDate(date)}</time></p>
               <p className="text-text-secondary leading-relaxed mt-4">{summary}</p>
             </div>
 

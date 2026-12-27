@@ -24,7 +24,7 @@ interface Release {
 export const releases: Release[] = [
   {
     version: "0.24.0",
-    date: "December 2026",
+    date: "2026-12-26",
     summary: "sqlMate now connects to MongoDB: browse collections, edit documents with a check that nobody changed them first, run shell statements in a console, and export to JSON or CSV.",
     sections: [
       {
@@ -61,7 +61,7 @@ export const releases: Release[] = [
   },
   {
     version: "0.23.0",
-    date: "December 2026",
+    date: "2026-12-21",
     summary: "sqlMate now connects to Redis and Valkey. It also connects over SSH to servers your computer already trusts without asking again, and shows one schema at a time in the sidebar.",
     sections: [
       {
@@ -95,7 +95,7 @@ export const releases: Release[] = [
   },
   {
     version: "0.22.0",
-    date: "December 2026",
+    date: "2026-12-17",
     summary: "You can now create tables and change their structure in sqlMate, on PostgreSQL, MySQL, MariaDB, SQLite and DuckDB.",
     sections: [
       {
@@ -125,7 +125,7 @@ export const releases: Release[] = [
   },
   {
     version: "0.21.0",
-    date: "December 2026",
+    date: "2026-12-14",
     summary: "This release fixes several problems that could save or export wrong data, gives every query tab its own transactions, and makes DuckDB files fully editable. It includes everything since 0.18.0. Versions 0.19.0 and 0.19.1 were not released separately.",
     sections: [
       {

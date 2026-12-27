@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { releases } from "./releaseNotes.ts";
+import { formatReleaseDate } from "./formatting.ts";
 
 const toNumbers = (version: string) => version.split(".").map(Number);
 
@@ -36,4 +37,17 @@ test("0.24.0 is the newest release and introduces MongoDB first", () => {
   const [newest] = releases;
   assert.equal(newest.version, "0.24.0");
   assert.equal(newest.sections[0].title, "New: MongoDB");
+});
+
+test("release dates are ISO dates, newest first", () => {
+  for (const { version, date } of releases) assert.match(date, /^\d{4}-\d{2}-\d{2}$/, version);
+  const dates = releases.map(({ date }) => date);
+  assert.deepEqual([...dates].sort().reverse(), dates);
+});
+
+test("release dates print as day, month name and year", () => {
+  assert.equal(formatReleaseDate("2026-12-26"), "26 December 2026");
+  assert.equal(formatReleaseDate("2027-01-05"), "5 January 2027");
+  assert.throws(() => formatReleaseDate("December 2026"));
+  assert.throws(() => formatReleaseDate("2026-13-01"));
 });
