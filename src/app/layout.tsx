@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./site/site.css";
 
-const themeScript = `try{var saved=localStorage.getItem('sqlmate-theme');document.documentElement.dataset.theme=saved==='light'||saved==='dark'?saved:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}`;
+import { themeScript } from "./theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sqlmate.io"),

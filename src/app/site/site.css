@@ -259,3 +259,34 @@ body:has(> .site) { background: #ffffff; }
 }
 
 .site .icon-button:hover { background: var(--surface); }
+
+/* ---------- Theme control (footer) ---------- */
+
+.site .theme-control {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+
+.site .theme-control button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: 500 13px/1 var(--sans);
+  cursor: pointer;
+  transition: background-color 180ms ease-out;
+}
+
+.site .theme-control button:hover { background: var(--surface); }
+.site .theme-control button[aria-pressed="true"] { background: var(--surface-2); }
+
+@media (forced-colors: active) {
+  .site .theme-control button[aria-pressed="true"] { outline: 1px solid CanvasText; }
+}
