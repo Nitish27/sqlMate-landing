@@ -11,3 +11,6 @@ export function formatReleaseDate(isoDate: string): string {
   if (!match || !month || day < 1 || day > 31) throw new Error(`Release date must be YYYY-MM-DD: ${isoDate}`);
   return `${day} ${month} ${match[1]}`;
 }
+
+/** Decimal megabytes, as macOS Finder shows them: 78,091,523 bytes → "78.1 MB". */
+export const formatFileSize = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
