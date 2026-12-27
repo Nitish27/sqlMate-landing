@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
 };
 
-const updatedOn = "October 13, 2026";
+const updatedOn = "27 December 2026";
 
 export default function PrivacyPage() {
   return (
