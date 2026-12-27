@@ -1,29 +1,30 @@
-import { LandingHeader } from "./landing/LandingHeader";
-import { HeroSection } from "./landing/HeroSection";
 import { WorkflowSection } from "./landing/WorkflowSection";
 import { FeatureHighlights } from "./landing/FeatureHighlights";
 import { DownloadSection } from "./landing/DownloadSection";
 import { FaqSection } from "./landing/FaqSection";
-import { LandingFooter } from "./landing/LandingFooter";
 import { landingMetadata, structuredData } from "./landingMetadata";
+import { Engines } from "./home/Engines";
+import { Hero } from "./home/Hero";
+import { Safety } from "./home/Safety";
+import { SiteShell } from "./site/SiteShell";
 import "./landing/landing.css";
 
 export const metadata = landingMetadata;
 
 export default function Home() {
   return (
-    <div className="landing-page">
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <LandingHeader />
-      <main id="main-content">
-        <HeroSection />
+    <SiteShell>
+      <Hero />
+      <Engines />
+      <Safety />
+      {/* Today's sections, in their old style, until Plan 5 replaces them. */}
+      <div className="landing-page">
         <WorkflowSection />
         <FeatureHighlights />
         <DownloadSection />
         <FaqSection />
-      </main>
-      <LandingFooter />
+      </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-    </div>
+    </SiteShell>
   );
 }

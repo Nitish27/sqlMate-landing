@@ -8,7 +8,7 @@ import { PiWindowsLogoFill } from "react-icons/pi";
 import { type DownloadArtifact } from "../downloads";
 import { useDownloads } from "../site/useDownloads";
 import { TrackedDownloadLink } from "../TrackedDownloadLink";
-import { UpdatesSignup } from "./UpdatesSignup";
+import { UpdatesSignup } from "../site/UpdatesSignup";
 
 interface DownloadActionsProps {
   location: "hero" | "download";

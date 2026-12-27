@@ -11,6 +11,7 @@ interface UpdatesSignupProps {
   source: string;
 }
 
+/** The optional email form shown after a download starts. */
 export function UpdatesSignup({ artifact, source }: UpdatesSignupProps) {
   const emailId = useId();
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -35,16 +36,22 @@ export function UpdatesSignup({ artifact, source }: UpdatesSignupProps) {
   return (
     <form className="updates-form" onSubmit={handleSubmit}>
       <p>Get release notes and product updates. Your download works without signing up.</p>
-      <label htmlFor={emailId}>Email address</label>
-      <input id={emailId} name="email" type="email" autoComplete="email" placeholder="you@example.com" required disabled={status === "submitting"} />
-      <label htmlFor={`${emailId}-usage`}>How will you use sqlMate?</label>
-      <select id={`${emailId}-usage`} name="usage_type" disabled={status === "submitting"}>
-        <option value="personal">Personal use</option>
-        <option value="organization">For a team or organization</option>
-      </select>
-      <p className="signup-privacy">By signing up, you agree to receive product updates. <Link href="/privacy">Privacy policy</Link></p>
-      {status === "error" && <p role="alert" className="signup-error">We couldn&apos;t save your details. Please try again.</p>}
-      <button type="submit" className="landing-button button-primary" disabled={status === "submitting"}>{status === "submitting" ? "Saving…" : "Keep me updated"}</button>
+      <div className="updates-fields">
+        <label htmlFor={emailId}>
+          Email address
+          <input id={emailId} name="email" type="email" autoComplete="email" placeholder="you@example.com" required disabled={status === "submitting"} />
+        </label>
+        <label htmlFor={`${emailId}-usage`}>
+          How will you use sqlMate?
+          <select id={`${emailId}-usage`} name="usage_type" disabled={status === "submitting"}>
+            <option value="personal">Personal use</option>
+            <option value="organization">For a team or organization</option>
+          </select>
+        </label>
+      </div>
+      <p className="small muted">By signing up, you agree to receive product updates. <Link href="/privacy/">Privacy policy</Link></p>
+      {status === "error" && <p role="alert" className="form-error">We couldn&apos;t save your details. Please try again.</p>}
+      <button type="submit" className="button" disabled={status === "submitting"}>{status === "submitting" ? "Saving…" : "Email me release notes"}</button>
     </form>
   );
 }
