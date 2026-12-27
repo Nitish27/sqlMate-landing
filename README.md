@@ -42,7 +42,7 @@ npm test
 npm run build
 ```
 
-The build fetches Geist fonts from Google Fonts and requires network access.
+The site uses each visitor's system fonts, so the build loads no web fonts and needs no network access.
 
 ## After each sqlMate release
 
