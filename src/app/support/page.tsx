@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
   keywords: [
-    "SqlMate support",
-    "SqlMate help",
+    "sqlMate support",
+    "sqlMate help",
     "database client support",
     "macOS SQL client support",
     "Windows SQL client support",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: "/app-icon.png",
         width: 512,
         height: 512,
-        alt: "SqlMate app icon",
+        alt: "sqlMate app icon",
       },
     ],
   },
@@ -50,8 +50,8 @@ export default function SupportPage() {
       <header className="border-b border-border glass">
         <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/app-icon.svg" alt="SqlMate Logo" width={32} height={32} />
-            <span className="font-bold text-xl tracking-tight">SqlMate</span>
+            <Image src="/app-icon.svg" alt="sqlMate Logo" width={32} height={32} />
+            <span className="font-bold text-xl tracking-tight">sqlMate</span>
           </Link>
           <div className="flex items-center gap-3"><ThemeToggle /><Link href="/" className="inline-flex items-center gap-2 text-text-muted hover:text-foreground transition-colors">
             <ArrowLeft size={16} />
@@ -66,9 +66,10 @@ export default function SupportPage() {
             <MessageSquare size={14} />
             Support
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Need help with SqlMate?</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Need help with sqlMate?</h1>
           <p className="text-lg text-text-secondary leading-relaxed">
-            SqlMate is an open-source SQL client for macOS and Windows, supporting PostgreSQL, MySQL, and SQLite.
+            sqlMate is an open-source database client for macOS and Windows. It supports PostgreSQL, MySQL, MariaDB,
+            SQLite, DuckDB, Redis, and MongoDB, with read-only previews of SQL Server and ClickHouse.
             If you run into a bug, have a feature request, or need help getting started,
             use the support options below.
           </p>
@@ -105,7 +106,7 @@ export default function SupportPage() {
             </div>
             <h2 className="text-xl font-semibold mb-3">View the project</h2>
             <p className="text-text-secondary leading-relaxed">
-              Browse the source code, check the README, and review active development directly in the SqlMate repository.
+              Browse the source code, check the README, and review active development directly in the sqlMate repository.
             </p>
             <span className="inline-flex items-center gap-2 mt-5 text-accent font-medium">
               Visit repository
@@ -124,7 +125,7 @@ export default function SupportPage() {
             </div>
             <h2 className="text-xl font-semibold mb-3">Get support</h2>
             <p className="text-text-secondary leading-relaxed">
-              For support requests, setup questions, and App Store issues, use the issue tracker so details stay in one place.
+              For support requests and setup questions, use the issue tracker so details stay in one place.
             </p>
             <span className="inline-flex items-center gap-2 mt-5 text-accent font-medium">
               Open a support request
@@ -139,14 +140,14 @@ export default function SupportPage() {
             <div>
               <p className="font-medium text-foreground mb-3">For bug reports</p>
               <p>
-                Include your operating system and version (macOS or Windows), your SqlMate version, the database type, and what action caused the issue.
+                Include your operating system and version (macOS or Windows), your sqlMate version, the database type, and what action caused the issue.
                 Screenshots and exact error messages are especially helpful.
               </p>
             </div>
             <div>
               <p className="font-medium text-foreground mb-3">For connection issues</p>
               <p>
-                Mention whether you were connecting to PostgreSQL, MySQL, or SQLite, and whether SSH tunneling or SSL was enabled.
+                Mention which database you were connecting to (and its version), and whether SSH tunneling or SSL was enabled.
               </p>
             </div>
           </div>
@@ -156,7 +157,7 @@ export default function SupportPage() {
           <h2 className="text-2xl font-semibold mb-6">Related pages</h2>
           <div className="flex flex-col gap-3 text-text-secondary leading-relaxed md:flex-row md:gap-8">
             <Link href="/" className="text-accent hover:text-foreground transition-colors">
-              Visit the SqlMate homepage
+              Visit the sqlMate homepage
             </Link>
             <Link href="/release-notes" className="text-accent hover:text-foreground transition-colors">
               Read the release notes

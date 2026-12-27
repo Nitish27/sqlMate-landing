@@ -1,7 +1,7 @@
 import { Database, Plug, Terminal } from "lucide-react";
 
 const workflows = [
-  { title: "Connect directly", icon: Plug, description: "Open PostgreSQL, MySQL, or SQLite without routing your database traffic through a sqlMate server." },
+  { title: "Connect directly", icon: Plug, description: "Open any supported database without routing your traffic through a sqlMate server." },
   { title: "Explore safely", icon: Database, description: "Browse data and structure, follow relationships, and review pending row edits before committing." },
   { title: "Query your way", icon: Terminal, description: "Write and save SQL, inspect plans, or use optional AI with your own key. You decide what runs." },
 ];

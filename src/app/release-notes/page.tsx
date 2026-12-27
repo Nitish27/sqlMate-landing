@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Sparkles } from "lucide-react";
 import { RELEASES_URL, releases } from "../releaseNotes";
+import { formatReleaseDate } from "../formatting";
 import { ThemeToggle } from "../ThemeToggle";
 
 const pageTitle = "Release Notes";
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
   keywords: [
-    "SqlMate release notes",
-    "SqlMate changelog",
-    "SqlMate new features",
+    "sqlMate release notes",
+    "sqlMate changelog",
+    "sqlMate new features",
     "SQL client updates",
   ],
   alternates: {
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
         url: "/app-icon.png",
         width: 512,
         height: 512,
-        alt: "SqlMate app icon",
+        alt: "sqlMate app icon",
       },
     ],
   },
@@ -54,8 +55,8 @@ export default function ReleaseNotesPage() {
       <header className="border-b border-border glass">
         <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/app-icon.svg" alt="SqlMate Logo" width={32} height={32} />
-            <span className="font-bold text-xl tracking-tight">SqlMate</span>
+            <Image src="/app-icon.svg" alt="sqlMate Logo" width={32} height={32} />
+            <span className="font-bold text-xl tracking-tight">sqlMate</span>
           </Link>
           <div className="flex items-center gap-3"><ThemeToggle /><Link href="/" className="inline-flex items-center gap-2 text-text-muted hover:text-foreground transition-colors">
             <ArrowLeft size={16} />
@@ -70,7 +71,7 @@ export default function ReleaseNotesPage() {
             <Sparkles size={14} />
             Release Notes
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">What&apos;s new in SqlMate</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">What&apos;s new in sqlMate</h1>
           <p className="text-text-secondary text-lg leading-relaxed">
             Installed apps offer each update automatically. You can also{" "}
             <Link href="/#download" className="text-accent hover:text-foreground transition-colors">
@@ -82,8 +83,8 @@ export default function ReleaseNotesPage() {
         {releases.map(({ version, date, summary, sections }) => (
           <article key={version} id={`v${version}`} className="mt-14" aria-labelledby={`v${version}-title`}>
             <div className="max-w-3xl">
-              <h2 id={`v${version}-title`} className="text-3xl font-bold tracking-tight">SqlMate {version}</h2>
-              <p className="text-text-muted mt-2">{date}</p>
+              <h2 id={`v${version}-title`} className="text-3xl font-bold tracking-tight">sqlMate {version}</h2>
+              <p className="text-text-muted mt-2"><time dateTime={date}>{formatReleaseDate(date)}</time></p>
               <p className="text-text-secondary leading-relaxed mt-4">{summary}</p>
             </div>
 
@@ -115,7 +116,7 @@ export default function ReleaseNotesPage() {
               <ExternalLink size={16} />
             </a>
             <Link href="/support" className="text-accent hover:text-foreground transition-colors">
-              Get support for SqlMate
+              Get support for sqlMate
             </Link>
           </div>
         </section>

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { faqs } from "./landingContent";
 
 const title = "sqlMate | Free SQL Client for macOS & Windows";
-const description = "sqlMate is a free, open-source SQL client and TablePlus alternative for macOS and Windows. Query PostgreSQL, MySQL, and SQLite; compare schemas safely.";
+const description = "Free, open-source database client for macOS and Windows: PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, Redis, and MongoDB. It shows the SQL before it runs.";
 const image = { url: "/features/schema-compare.webp", width: 1598, height: 984, alt: "sqlMate Schema Compare showing differences between two fictional shop databases" };
 
 export const landingMetadata: Metadata = {
