@@ -12,7 +12,7 @@ interface DownloadEnvironment {
   NEXT_PUBLIC_WINDOWS_VERSION?: string;
 }
 
-const FALLBACK_VERSION = "0.10.1";
+const FALLBACK_VERSION = "0.24.0";
 
 export const getDownloads = (environment: DownloadEnvironment) => ({
   macos: {

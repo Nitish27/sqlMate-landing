@@ -338,7 +338,7 @@ html:has(.landing-page) { scroll-behavior: smooth; }
 .capability-showcase--quick-open .capability-showcase-image img { max-height: 565px; object-fit: cover; object-position: top; }
 .capability-showcase figcaption { color: var(--landing-muted); font-size: 12px; line-height: 1.5; }
 .capability-showcase figcaption a { color: var(--landing-link); }
-.download-section { margin-top: 120px; padding: 62px 40px 50px; border: 1px solid #24425a; border-radius: 22px; background: #0c263d; color: #f3f8fa; box-shadow: 0 28px 60px #11344b24; }
+.download-section { position: relative; margin-top: 120px; padding: 62px 40px 50px; border: 1px solid #24425a; border-radius: 22px; background: #0c263d; color: #f3f8fa; box-shadow: 0 28px 60px #11344b24; }
 .download-section::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(ellipse 50% 100% at 100% 0, #155d8b80, transparent 78%); }
 .download-section > * { position: relative; }
 .download-section h2 { font-size: clamp(40px, 4.6vw, 62px); }

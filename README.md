@@ -57,4 +57,4 @@ The Next.js `start` script is not used for this static export. Preview the expor
 
 `src/app/page.tsx` assembles the landing sections from `src/app/landing/`. `landing/landing.css` owns the landing design. `downloads.ts` is the installer configuration. `landingContent.ts` supplies the FAQ content and matching structured data. `releaseNotes.ts` supplies the Release Notes page; add each new release at the top. Download telemetry uses the existing first-party telemetry service; it never blocks the installer request.
 
-The product preview uses the real screenshot in `public/main_interface.png`. Design references and browser captures are in `design-review/`; the final visual verification is recorded in `design-qa.md`.
+The page uses the real app captures in `public/features/` (WebP, with PNG originals). Design references and browser captures are in `design-review/`; the final visual verification is recorded in `design-qa.md`.
