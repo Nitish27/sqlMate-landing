@@ -12,6 +12,8 @@ const rules: { rule: string; pattern: RegExp }[] = [
     rule: "Banned marketing word",
     pattern: /\b(supercharge[sd]?|seamless(ly)?|effortless(ly)?|blazing(ly)?|unlock(s|ed)?|everything you need)\b/gi,
   },
+  { rule: "No numbered kickers", pattern: /\b\d{2} \/ [A-Z]/g },
+  { rule: "Not powerful and intuitive", pattern: /\bpowerful\b[^.]{0,40}\bintuitive\b|\bintuitive\b[^.]{0,40}\bpowerful\b/gi },
 ];
 
 export function findCopyProblems(text: string): CopyProblem[] {

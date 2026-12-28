@@ -24,6 +24,9 @@ test("the rules catch what they are meant to catch", () => {
   assert.equal(findCopyProblems("a native sql editor").length, 1);
   assert.equal(findCopyProblems("Seamless sync").length, 1);
   assert.equal(findCopyProblems("sqlMate supports PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB").length, 0);
+  assert.equal(findCopyProblems("01 / NAVIGATE").length, 1);
+  assert.equal(findCopyProblems("Powerful yet intuitive").length, 1);
+  assert.equal(findCopyProblems("Data Compare checks up to 200 rows / side").length, 0);
 });
 
 test("site copy follows the copy rules", () => {

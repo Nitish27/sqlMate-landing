@@ -1,15 +1,14 @@
-import { WorkflowSection } from "./landing/WorkflowSection";
-import { FeatureHighlights } from "./landing/FeatureHighlights";
-import { DownloadSection } from "./landing/DownloadSection";
-import { FaqSection } from "./landing/FaqSection";
-import { landingMetadata, structuredData } from "./landingMetadata";
 import { AiAndShortcuts } from "./home/AiAndShortcuts";
 import { ChapterSections } from "./home/ChapterSections";
 import { Engines } from "./home/Engines";
+import { Faq } from "./home/Faq";
+import { FinalDownload } from "./home/FinalDownload";
 import { Hero } from "./home/Hero";
+import { LatestRelease } from "./home/LatestRelease";
+import { OpenSource } from "./home/OpenSource";
 import { Safety } from "./home/Safety";
+import { landingMetadata, structuredData } from "./landingMetadata";
 import { SiteShell } from "./site/SiteShell";
-import "./landing/landing.css";
 
 export const metadata = landingMetadata;
 
@@ -21,13 +20,10 @@ export default function Home() {
       <ChapterSections />
       <Safety />
       <AiAndShortcuts />
-      {/* Today's sections, in their old style, until Plan 5 replaces them. */}
-      <div className="landing-page">
-        <WorkflowSection />
-        <FeatureHighlights />
-        <DownloadSection />
-        <FaqSection />
-      </div>
+      <LatestRelease />
+      <OpenSource />
+      <Faq />
+      <FinalDownload />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     </SiteShell>
   );

@@ -784,5 +784,40 @@ body:has(> .site) { background: #ffffff; }
 .site .shortcut-list > div { display: contents; }
 .site .shortcut-list dd { margin: 0; }
 
-/* Transition: today's home sections keep their dark style inside the new shell until Plan 5 replaces them. */
-.site .landing-page { min-height: 0; }
+
+/* ---------- Home: latest release, open source, FAQ, final download ---------- */
+
+.site .aside-section { border-top: 1px solid var(--rule); }
+.site .aside-grid { display: grid; gap: var(--space-5) var(--space-8); padding-block: var(--space-8) var(--space-7); }
+.site .aside-grid-baseline { align-items: baseline; padding-block: var(--space-7); }
+
+@media (min-width: 880px) {
+  .site .aside-grid { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+}
+
+.site .aside-heading { display: grid; align-content: start; gap: var(--space-3); }
+.site .aside-body { min-width: 0; max-width: 62ch; }
+
+.site .release-summary { margin-top: var(--space-3); }
+.site .release-items { display: grid; gap: 6px; margin: var(--space-3) 0 0; padding-left: 20px; list-style: disc; }
+.site .release-more { margin-top: var(--space-4); font-size: 15px; }
+
+.site .faq-list { max-width: 720px; border-top: 1px solid var(--rule); }
+.site .faq-item { border-bottom: 1px solid var(--rule); }
+
+.site .faq-item summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding-block: var(--space-2);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.site .faq-item summary:hover { color: var(--accent-text); }
+.site .faq-chevron { flex: none; transition: transform 180ms ease-out; }
+.site .faq-item[open] .faq-chevron { transform: rotate(90deg); }
+.site .faq-item p { max-width: 62ch; padding: 0 0 var(--space-4) var(--space-5); }
+
+.site .final-download .container { display: grid; gap: var(--space-4); padding-block: var(--space-8); }

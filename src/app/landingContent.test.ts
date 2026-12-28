@@ -1,20 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { faqs, featureHighlights } from "./landingContent.ts";
+import { chapters } from "./home/chapters.ts";
+import { faqs } from "./landingContent.ts";
 
-test("feature highlights describe shipped discovery and inspection workflows", () => {
-  assert.deepEqual(featureHighlights.map(({ id }) => id), [
-    "quick-open",
-    "compare",
-    "relationships",
-    "inspect",
-  ]);
-  const copy = featureHighlights.map(({ description }) => description).join(" ");
-  assert.match(copy, /saved queries/i);
-  assert.match(copy, /read-only/i);
-  assert.match(copy, /foreign keys/i);
-  assert.match(copy, /sensitive values/i);
+test("home chapters are in the designed order", () => {
+  assert.deepEqual(chapters.map(({ id }) => id), ["connect", "edit-and-query", "structure", "compare", "other-engines"]);
+});
+
+test("the edits FAQ uses the app's safety labels", () => {
+  const answer = faqs.find(({ question }) => question === "How are table edits saved?")?.answer;
+  assert.ok(answer);
+  assert.doesNotMatch(answer, /Safe mode/);
+  assert.match(answer, /Read-only allows one read-only SELECT at a time/);
 });
 
 test("comparison FAQ does not imply a full-table diff or write capability", () => {
