@@ -892,8 +892,9 @@ button, input, select, textarea {
   .site .file-table td { margin-top: var(--space-2); }
   .site .file-table td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 13px; font-weight: 500; }
   .site .checksum { max-width: none; }
-  .site .file-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); white-space: normal; }
-  .site .file-actions > * + * { margin-left: 0; }
+  /* .file-table here outranks the td rule above, which would make this cell a block. */
+  .site .file-table .file-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); white-space: normal; }
+  .site .file-table .file-actions > * + * { margin-left: 0; }
 }
 
 .site .notice { max-width: 62ch; margin-top: var(--space-2); padding: 14px 16px; border: 1px solid var(--rule-strong); border-radius: var(--radius-l); font-size: 15px; }
