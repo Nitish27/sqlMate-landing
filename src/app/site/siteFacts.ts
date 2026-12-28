@@ -9,6 +9,9 @@ export const links = {
   issues: `${GITHUB_URL}/issues`,
   newIssue: `${GITHUB_URL}/issues/new`,
   license: `${GITHUB_URL}/blob/main/LICENSE`,
+  releases: `${GITHUB_URL}/releases`,
+  /** Opened 2026-12-28 for the download page's "Not yet" note. */
+  linuxIssue: `${GITHUB_URL}/issues/84`,
 };
 
 /** Who signs the site. City and start year come from the owner before launch (the built-page check refuses the placeholders from Task 7.2). */

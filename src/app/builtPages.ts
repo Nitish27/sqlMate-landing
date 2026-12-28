@@ -1,6 +1,7 @@
 // Checks run on the built site (out/) by `npm run check:pages`. Each later task adds its route here.
 export const REQUIRED_ROUTES = [
   "index.html",
+  "download/index.html",
   "support/index.html",
   "privacy/index.html",
   "release-notes/index.html",
