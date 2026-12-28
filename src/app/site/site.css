@@ -703,5 +703,86 @@ body:has(> .site) { background: #ffffff; }
 
 .site .section-note { max-width: 62ch; margin-top: var(--space-4); color: var(--muted); font-size: 15px; }
 
+/* ---------- Home: chapters ---------- */
+
+.site .chapter { padding-block: var(--space-8); }
+.site .chapter:first-of-type,
+.site .band + .chapter { padding-top: var(--space-9); }
+.site .chapter[data-layout="three-columns"] { padding-bottom: var(--space-9); }
+
+.site .chapter-text { display: grid; align-content: start; gap: var(--space-3); max-width: 62ch; }
+.site .chapter-text h2 { margin-bottom: var(--space-1); }
+.site .chapter-note { color: var(--muted); font-size: 15px; }
+.site .chapter-intro { max-width: 640px; }
+
+/* Text beside an image or code, 5:7. Narrow screens stack them, text first. */
+.site .chapter-split { display: grid; gap: var(--space-6) var(--space-7); align-items: start; }
+.site .chapter-split-text { align-items: baseline; }
+
+@media (min-width: 960px) {
+  .site .chapter-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .site .chapter-split[data-media-first] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .site .chapter-split[data-media-first] > .chapter-text { order: 2; }
+  .site .chapter-split-text > h2 { max-width: 440px; }
+}
+
+.site .chapter-pair { display: grid; gap: var(--space-6); margin-top: var(--space-6); }
+
+@media (min-width: 880px) {
+  .site .chapter-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.site .chapter-columns { display: grid; gap: 40px var(--space-6); margin-top: var(--space-6); }
+
+@media (min-width: 880px) {
+  .site .chapter-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.site .chapter-column { display: grid; align-content: start; gap: var(--space-2); }
+.site .chapter-column h3 { margin-bottom: var(--space-1); }
+
+/* ---------- Screenshots and code panels ---------- */
+
+.site .shot { display: grid; gap: var(--space-3); margin: 0; }
+.site .shot img { width: 100%; border: 1px solid var(--rule); border-radius: 12px; }
+.site .shot figcaption,
+.site .chapter-code figcaption { max-width: 40rem; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.site .shot-dark { display: none; }
+[data-theme="dark"] .site .shot-light { display: none; }
+[data-theme="dark"] .site .shot-dark { display: block; }
+
+.site .chapter-code { display: grid; gap: var(--space-3); margin: 0; min-width: 0; }
+.site .code-panel { overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius-l); background: var(--surface); }
+
+.site .code-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site .code-panel-head .muted { font-weight: 400; }
+.site .code-panel pre { padding: 14px; border: 0; border-radius: 0; font-size: 13px; line-height: 1.7; }
+
+/* ---------- Keys, AI and shortcuts ---------- */
+
+.site .keys > span[aria-hidden] { display: inline-flex; gap: 3px; vertical-align: 1px; }
+.site .keys kbd { min-width: 24px; padding: 1px 6px; }
+
+.site .ai-shortcuts { display: grid; gap: var(--space-7) var(--space-8); }
+
+@media (min-width: 880px) {
+  .site .ai-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* One grid for the whole list, so the key column is as wide as its widest combination. */
+.site .shortcut-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-3) var(--space-5); align-items: baseline; margin-top: var(--space-1); }
+.site .shortcut-list > div { display: contents; }
+.site .shortcut-list dd { margin: 0; }
+
 /* Transition: today's home sections keep their dark style inside the new shell until Plan 5 replaces them. */
 .site .landing-page { min-height: 0; }

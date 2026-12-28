@@ -42,11 +42,16 @@ export const engines: Engine[] = [
 
 export const engineDisplayName = ({ name, alsoCovers }: Engine) => (alsoCovers ? `${name} and ${alsoCovers}` : name);
 
+/** "A, B, and C", with the serial comma. */
+export const joinNames = (names: string[]) =>
+  names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
+
 /** "PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB": the SQL engines with full support. */
-export function fullSqlEngineList(): string {
-  const names = engines.filter(({ family, support }) => family === "sql" && support === "full").map(({ name }) => name);
-  return names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
-}
+export const fullSqlEngineList = () =>
+  joinNames(engines.filter(({ family, support }) => family === "sql" && support === "full").map(({ name }) => name));
+
+/** The engines a tool works on, such as Compare or the AI assistant. */
+export const enginesWith = (tool: "compare" | "ai") => joinNames(engines.filter((engine) => engine[tool]).map(({ name }) => name));
 
 export function engineSummary(version: string): string {
   const full = engines.filter(({ support }) => support === "full").length;
