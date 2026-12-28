@@ -12,7 +12,11 @@ export const links = {
   releases: `${GITHUB_URL}/releases`,
   /** Opened 2026-12-28 for the download page's "Not yet" note. */
   linuxIssue: `${GITHUB_URL}/issues/84`,
+  feed: "/release-notes/feed.xml",
 };
+
+/** For metadata.alternates.types. Pages set it themselves: a page's alternates replace the layout's. */
+export const feedAlternate = { "application/rss+xml": [{ url: "/release-notes/feed.xml", title: "sqlMate release notes" }] };
 
 /** Who signs the site. City and start year come from the owner before launch (the built-page check refuses the placeholders from Task 7.2). */
 export const maker = {

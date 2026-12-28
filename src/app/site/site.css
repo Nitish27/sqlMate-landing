@@ -127,6 +127,9 @@ body:has(> .site) { background: #ffffff; }
 .site a { color: var(--accent-text); text-underline-offset: 4px; }
 .site a:hover { color: var(--text); }
 
+/* A link to #v0.24.0 lands below the sticky header, not under it. */
+.site [id] { scroll-margin-top: calc(56px + var(--space-5)); }
+
 .site img,
 .site svg { display: block; max-width: 100%; }
 .site img { height: auto; }
@@ -875,3 +878,80 @@ body:has(> .site) { background: #ffffff; }
 /* Wrapped, so the whole command is readable on a phone. */
 .site .command-row pre { flex: 1; min-width: 0; margin: 0; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .site .command-row .button-small { margin-top: 6px; }
+
+/* ---------- Release notes ---------- */
+
+.site .release-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7) var(--space-9); }
+
+.site .version-rail ol {
+  display: grid;
+  /* Narrow screens: columns, so the list stays short above the notes. */
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  column-gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.site .version-rail a { display: block; padding-block: 10px; border-bottom: 1px solid var(--rule); color: var(--text); text-decoration: none; }
+.site .version-rail a:hover .version-rail-number { color: var(--accent-text); }
+.site .version-rail-number { display: block; font-weight: 600; }
+.site .version-rail-date { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+/* Wide screens: the versions stay beside the notes; a long list scrolls inside itself. */
+@media (min-width: 960px) {
+  .site .release-layout { grid-template-columns: 200px minmax(0, 68ch); align-items: start; }
+  .site .version-rail ol { grid-template-columns: minmax(0, 1fr); }
+  .site .version-rail {
+    position: sticky;
+    top: calc(56px + var(--space-5));
+    max-height: calc(100vh - 56px - 2 * var(--space-5));
+    overflow-y: auto;
+  }
+}
+
+.site .release-entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-7); border-bottom: 1px solid var(--rule); }
+.site .release-entry:first-child { padding-top: 0; }
+
+/* Positioned, so the copy button's hidden text is placed inside it. */
+.site .release-entry-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* Not shrunk: when the copy box appears, the button and box move under the heading together. */
+.site .release-entry-copy { display: flex; flex-wrap: wrap; flex-shrink: 0; max-width: 100%; align-items: center; gap: var(--space-2); }
+.site .release-entry-date { margin-top: calc(-1 * var(--space-3)); font-size: 14px; color: var(--muted); }
+.site .release-entry-summary { font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.site .release-entry-section { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.site .release-entry-section h3 { font-size: 17px; line-height: 1.4; letter-spacing: -0.01em; }
+.site .release-entry-section ul { display: grid; gap: var(--space-3); margin: 0; padding-left: 1.25em; list-style: disc; }
+.site .release-entry-section code { overflow-wrap: anywhere; }
+
+.site .release-entry-download {
+  margin-top: var(--space-3);
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.site .release-older { padding-top: var(--space-6); font-size: 15px; }
+
+/* Shown when the browser refuses the clipboard: the link, selected, ready for the copy keys. */
+.site .copy-box {
+  /* Its size attribute fits the whole link, so none of it is scrolled out of view; on a phone it shrinks to the column. */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 var(--mono);
+}

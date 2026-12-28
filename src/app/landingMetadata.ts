@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { faqs } from "./landingContent";
+import { feedAlternate } from "./site/siteFacts";
 
 const title = "sqlMate | Free SQL Client for macOS & Windows";
 const description = "Free, open-source database client for macOS and Windows: PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, Redis, and MongoDB. It shows the SQL before it runs.";
@@ -10,7 +11,7 @@ export const landingMetadata: Metadata = {
   title: { absolute: title },
   description,
   keywords: ["sql client", "TablePlus alternative", "macOS database client", "Windows database client", "postgresql gui", "mysql gui", "sqlite browser", "database schema compare", "data compare", "ai sql"],
-  alternates: { canonical: "https://sqlmate.io/" },
+  alternates: { canonical: "https://sqlmate.io/", types: feedAlternate },
   openGraph: { url: "https://sqlmate.io/", title, description, images: [image] },
   twitter: { title, description, images: [image.url] },
 };

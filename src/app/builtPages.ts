@@ -5,6 +5,7 @@ export const REQUIRED_ROUTES = [
   "support/index.html",
   "privacy/index.html",
   "release-notes/index.html",
+  "release-notes/feed.xml",
   "404.html",
   "sitemap.xml",
   "robots.txt",
