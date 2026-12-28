@@ -27,6 +27,8 @@ test("the rules catch what they are meant to catch", () => {
   assert.equal(findCopyProblems("01 / NAVIGATE").length, 1);
   assert.equal(findCopyProblems("Powerful yet intuitive").length, 1);
   assert.equal(findCopyProblems("Data Compare checks up to 200 rows / side").length, 0);
+  assert.equal(findCopyProblems('city: "[city]", since: "[year]"').length, 2);
+  assert.equal(findCopyProblems("an array [cities] of years").length, 0);
 });
 
 test("site copy follows the copy rules", () => {

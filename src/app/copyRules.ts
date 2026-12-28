@@ -14,6 +14,7 @@ const rules: { rule: string; pattern: RegExp }[] = [
   },
   { rule: "No numbered kickers", pattern: /\b\d{2} \/ [A-Z]/g },
   { rule: "Not powerful and intuitive", pattern: /\bpowerful\b[^.]{0,40}\bintuitive\b|\bintuitive\b[^.]{0,40}\bpowerful\b/gi },
+  { rule: "Fill in the placeholder", pattern: /\[(city|year|your name)\]/gi },
 ];
 
 export function findCopyProblems(text: string): CopyProblem[] {

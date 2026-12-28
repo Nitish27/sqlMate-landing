@@ -4,9 +4,6 @@ import { join, relative } from "node:path";
 
 import { REQUIRED_ROUTES, checkPage } from "../src/app/builtPages.ts";
 
-// The owner's city and start year are not in yet; Task 7.2 sets this to false.
-const allowPlaceholders = true;
-
 const outDir = process.argv[2] ?? "out";
 if (!existsSync(outDir)) {
   console.error(`check:pages: ${outDir}/ does not exist; run npm run build first`);
@@ -21,7 +18,7 @@ const htmlFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: t
 
 const problems = [
   ...REQUIRED_ROUTES.filter((route) => !existsSync(join(outDir, route))).map((route) => `${route}: missing from ${outDir}/`),
-  ...htmlFiles(outDir).flatMap((file) => checkPage(relative(outDir, file), readFileSync(file, "utf8"), { allowPlaceholders })),
+  ...htmlFiles(outDir).flatMap((file) => checkPage(relative(outDir, file), readFileSync(file, "utf8"))),
 ];
 
 if (problems.length > 0) {

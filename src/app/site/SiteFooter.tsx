@@ -36,7 +36,7 @@ export function SiteFooter() {
         </nav>
         <div className="site-colophon">
           <p>
-            sqlMate is made by <a href={maker.github}>{maker.name}</a> in {maker.city} since {maker.since}. Open source under the MIT License.
+            sqlMate is made by <a href={maker.github}>{maker.name}</a>. Open source under the MIT License.
           </p>
           <p><Link href="/release-notes/">{releaseLine}</Link></p>
           <ThemeControl />

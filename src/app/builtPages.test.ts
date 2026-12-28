@@ -33,10 +33,9 @@ test("the name is spelled sqlMate, except in installer file names", () => {
   assert.deepEqual(checkPage("a.html", page('<h1>a</h1><a href="/SqlMate_0.24.0_universal.dmg">x</a>')), []);
 });
 
-test("placeholders fail only when they are no longer allowed", () => {
+test("placeholders always fail the check", () => {
   const html = page("<h1>a</h1><p>Made by Nitish in [city] since [year].</p>");
-  assert.deepEqual(checkPage("a.html", html, { allowPlaceholders: true }), []);
-  assert.match(checkPage("a.html", html, { allowPlaceholders: false }).join(), /\[city\].*\[year\]|placeholder/);
+  assert.match(checkPage("a.html", html).join(), /placeholder \[city\] \[year\]/);
 });
 
 const indexable = (url: string, title = "Download | sqlMate") =>

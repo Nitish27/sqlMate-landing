@@ -13,11 +13,6 @@ export const REQUIRED_ROUTES = [
   "robots.txt",
 ];
 
-export interface PageCheckOptions {
-  /** True until the owner's facts (city, start year) are in: Task 7.2 turns it off. */
-  allowPlaceholders: boolean;
-}
-
 const SITE_URL = "https://sqlmate.io";
 
 const tags = (html: string, name: string) => html.match(new RegExp(`<${name}\\b[^>]*>`, "g")) ?? [];
@@ -42,7 +37,7 @@ function metadataProblems(route: string, html: string): string[] {
   ].filter((problem): problem is string => problem !== null);
 }
 
-export function checkPage(route: string, html: string, options: PageCheckOptions = { allowPlaceholders: false }): string[] {
+export function checkPage(route: string, html: string): string[] {
   const problems: string[] = [];
 
   const headings = html.match(/<h1[\s>]/g)?.length ?? 0;
@@ -59,10 +54,8 @@ export function checkPage(route: string, html: string, options: PageCheckOptions
   const misspelled = html.match(/\bSqlMate\b/g)?.length ?? 0;
   if (misspelled > 0) problems.push(`${route}: "SqlMate" appears ${misspelled} times; write sqlMate`);
 
-  if (!options.allowPlaceholders) {
-    const placeholders = [...new Set(html.match(/\[(city|year)\]/g) ?? [])];
-    if (placeholders.length > 0) problems.push(`${route}: placeholder ${placeholders.join(" ")} still on the page`);
-  }
+  const placeholders = [...new Set(html.match(/\[(city|year|your name)\]/gi) ?? [])];
+  if (placeholders.length > 0) problems.push(`${route}: placeholder ${placeholders.join(" ")} still on the page`);
 
   problems.push(...metadataProblems(route, html));
 

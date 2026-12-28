@@ -8,7 +8,7 @@ export function OpenSource() {
         <p className="aside-body">
           sqlMate is <a href={links.license}>MIT licensed</a> and needs no account. The source code, the issue tracker and every
           release are on <a href={links.github}>GitHub<span aria-hidden="true">&nbsp;↗</span></a>. It is made by{" "}
-          <a href={maker.github}>{maker.name}</a> in {maker.city}, since {maker.since}.
+          <a href={maker.github}>{maker.name}</a>.
         </p>
       </div>
     </section>

@@ -15,12 +15,10 @@ export const links = {
   feed: "/release-notes/feed.xml",
 };
 
-/** Who signs the site. City and start year come from the owner before launch (the built-page check refuses the placeholders from Task 7.2). */
+/** Who signs the site, in the footer credit. */
 export const maker = {
   name: "Nitish",
   github: "https://github.com/Nitish27",
-  city: "[city]",
-  since: "[year]",
 };
 
 export const releaseLine = `Version ${currentRelease.version}, released ${formatReleaseDate(currentRelease.publishedAt.slice(0, 10))}.`;
