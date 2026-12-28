@@ -1,31 +1,18 @@
-import type { Metadata } from "next";
-
 import { formatReleaseDate } from "../formatting";
 import { releases } from "../releaseNotes";
 import { CopyButton } from "../site/CopyButton";
 import { PageRail } from "../site/PageRail";
-import { feedAlternate, links } from "../site/siteFacts";
+import { links } from "../site/siteFacts";
 import { SiteShell } from "../site/SiteShell";
 import { runIn } from "../site/TopicItems";
 import { NewestDownload } from "./NewestDownload";
+import { pageMetadata } from "../pageMetadata";
 
 const PAGE_URL = "https://sqlmate.io/release-notes/";
 const title = "Release notes";
 const description = "What is new, improved and fixed in each sqlMate release, newest first, with what each release does not do yet.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  keywords: ["sqlMate release notes", "sqlMate changelog", "sqlMate new features", "SQL client updates"],
-  alternates: { canonical: PAGE_URL, types: feedAlternate },
-  openGraph: {
-    url: PAGE_URL,
-    title: `${title} | sqlMate`,
-    description,
-    images: [{ url: "/app-icon.png", width: 512, height: 512, alt: "sqlMate app icon" }],
-  },
-  twitter: { title: `${title} | sqlMate`, description, images: ["/app-icon.png"] },
-};
+export const metadata = pageMetadata({ path: "/release-notes/", title, description, feed: true });
 
 /** Text between backticks is code. */
 const withCode = (text: string) => text.split("`").map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part));

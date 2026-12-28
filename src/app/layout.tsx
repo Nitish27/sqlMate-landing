@@ -25,14 +25,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Nitish", url: "https://github.com/Nitish27" }],
   creator: "Nitish",
   applicationName: "sqlMate",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
   openGraph: {
     type: "website",
     siteName: "sqlMate",

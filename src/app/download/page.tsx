@@ -1,18 +1,11 @@
-import type { Metadata } from "next";
-
 import { links } from "../site/siteFacts";
 import { SiteShell } from "../site/SiteShell";
 import { DownloadFiles } from "./DownloadFiles";
+import { pageMetadata } from "../pageMetadata";
 
-const title = "Download sqlMate for macOS and Windows";
 const description = "Download sqlMate for macOS or Windows, with each installer's size and SHA-256 checksum. Free and open source.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "https://sqlmate.io/download/" },
-  openGraph: { url: "https://sqlmate.io/download/", title, description },
-};
+export const metadata = pageMetadata({ path: "/download/", title: "Download", description });
 
 export default function DownloadPage() {
   return (

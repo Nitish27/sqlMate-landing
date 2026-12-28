@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { safetyTopics } from "../safetyTopics";
 import { PageRail } from "../site/PageRail";
 import { RichText } from "../site/RichText";
@@ -7,18 +5,13 @@ import { SafetyTable } from "../site/SafetyTable";
 import { SiteShell } from "../site/SiteShell";
 import { TopicItems } from "../site/TopicItems";
 import { TopicSources } from "../site/TopicSources";
+import { pageMetadata } from "../pageMetadata";
 
-const PAGE_URL = "https://sqlmate.io/safety/";
 const title = "Safety";
 const description =
   "How sqlMate asks before it changes a database, what always asks, how it handles SSH host keys, passwords and sensitive data, and everything it sends.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: PAGE_URL },
-  openGraph: { url: PAGE_URL, title: `${title} | sqlMate`, description },
-};
+export const metadata = pageMetadata({ path: "/safety/", title, description });
 
 export default function SafetyPage() {
   return (

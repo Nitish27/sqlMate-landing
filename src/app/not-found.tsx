@@ -3,10 +3,8 @@ import Link from "next/link";
 
 import { SiteShell } from "./site/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Page not found",
-  robots: { index: false, follow: true },
-};
+// Next.js marks this page noindex itself; a robots entry here would add a second tag.
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

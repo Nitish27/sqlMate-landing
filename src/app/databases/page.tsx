@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { databaseSections, sectionForEngine } from "../databaseDetails";
 import { joinNames } from "../engines";
 import { GITHUB_URL } from "../landingContent";
@@ -9,18 +7,13 @@ import { RichText } from "../site/RichText";
 import { SiteShell } from "../site/SiteShell";
 import { TopicItems } from "../site/TopicItems";
 import { TopicSources } from "../site/TopicSources";
+import { pageMetadata } from "../pageMetadata";
 
-const PAGE_URL = "https://sqlmate.io/databases/";
 const title = "Databases";
 const description =
   "What works in sqlMate on PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, Redis, MongoDB, SQL Server and ClickHouse, what does not yet, and which versions each release is checked against.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: PAGE_URL },
-  openGraph: { url: PAGE_URL, title: `${title} | sqlMate`, description },
-};
+export const metadata = pageMetadata({ path: "/databases/", title, description });
 
 const smokeReadme = { label: "Release checks (smoke/README.md)", href: `${GITHUB_URL}/blob/main/smoke/README.md` };
 

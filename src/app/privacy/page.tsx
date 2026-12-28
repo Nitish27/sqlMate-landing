@@ -1,46 +1,10 @@
-import type { Metadata } from "next";
-
 import { SiteShell } from "../site/SiteShell";
 import { links } from "../site/siteFacts";
+import { pageMetadata } from "../pageMetadata";
 
-const pageTitle = "Privacy Policy";
 const pageDescription = "Read how sqlMate handles locally stored settings and credentials, direct database connections, optional AI requests, and limited first-party usage telemetry.";
 
-export const metadata: Metadata = {
-  title: pageTitle,
-  description: pageDescription,
-  keywords: [
-    "sqlMate privacy policy",
-    "database client privacy",
-    "macOS app privacy policy",
-    "Windows app privacy policy",
-  ],
-  alternates: {
-    canonical: "https://sqlmate.io/privacy/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    url: "https://sqlmate.io/privacy/",
-    title: `${pageTitle} | sqlMate`,
-    description: pageDescription,
-    images: [
-      {
-        url: "/app-icon.png",
-        width: 512,
-        height: 512,
-        alt: "sqlMate app icon",
-      },
-    ],
-  },
-  twitter: {
-    title: `${pageTitle} | sqlMate`,
-    description: pageDescription,
-    images: ["/app-icon.png"],
-  },
-};
+export const metadata = pageMetadata({ path: "/privacy/", title: "Privacy policy", description: pageDescription });
 
 const updatedOn = "27 December 2026";
 

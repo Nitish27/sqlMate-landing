@@ -1,48 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SiteShell } from "../site/SiteShell";
 import { links } from "../site/siteFacts";
+import { pageMetadata } from "../pageMetadata";
 
-const pageTitle = "Support & Setup Help";
 const pageDescription = "Get help with sqlMate for macOS and Windows. Report bugs, ask setup or database connection questions, and request features through GitHub Issues.";
 
-export const metadata: Metadata = {
-  title: pageTitle,
-  description: pageDescription,
-  keywords: [
-    "sqlMate support",
-    "sqlMate help",
-    "database client support",
-    "macOS SQL client support",
-    "Windows SQL client support",
-  ],
-  alternates: {
-    canonical: "https://sqlmate.io/support/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    url: "https://sqlmate.io/support/",
-    title: `${pageTitle} | sqlMate`,
-    description: pageDescription,
-    images: [
-      {
-        url: "/app-icon.png",
-        width: 512,
-        height: 512,
-        alt: "sqlMate app icon",
-      },
-    ],
-  },
-  twitter: {
-    title: `${pageTitle} | sqlMate`,
-    description: pageDescription,
-    images: ["/app-icon.png"],
-  },
-};
+export const metadata = pageMetadata({ path: "/support/", title: "Support", description: pageDescription });
 
 export default function SupportPage() {
   return (
