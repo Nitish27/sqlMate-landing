@@ -15,23 +15,23 @@ Open http://localhost:3000. Use Node.js 22.13+ or 24 with support for TypeScript
 
 The website requests `/downloads/website-downloads.json` at runtime. Publishing a stable sqlMate release uploads versioned installers to Hostinger and replaces that manifest only after the files have been verified. This means future releases do not require rebuilding the website. See the app repository's `docs/hostinger-downloads.md` for the release workflow and one-time GitHub/Hostinger setup.
 
-If the manifest is unavailable or invalid, the page uses build-time fallback links. Defaults point to the v0.10.1 GitHub release. You may optionally set these values in `.env.local` before building:
+Until the manifest arrives, or if it is unavailable or invalid, the page uses build-time fallback links: the GitHub release of the version in `src/app/currentRelease.ts`, with each file's size and SHA-256 and the release date. You may optionally set these values in `.env.local` before building:
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_MAC_DOWNLOAD_URL` | Public Mac DMG fallback URL; defaults to the v0.10.1 GitHub release. |
+| `NEXT_PUBLIC_MAC_DOWNLOAD_URL` | Public Mac DMG fallback URL; defaults to the GitHub release in `currentRelease.ts`. Setting it hides that file's size and checksum. |
 | `NEXT_PUBLIC_MAC_VERSION` | Version recorded for Mac download telemetry. |
-| `NEXT_PUBLIC_WINDOWS_DOWNLOAD_URL` | Public Windows EXE fallback URL; defaults to the v0.10.1 GitHub release. |
-| `NEXT_PUBLIC_WINDOWS_MSI_URL` | Public Windows MSI fallback URL; defaults to the v0.10.1 GitHub release. |
+| `NEXT_PUBLIC_WINDOWS_DOWNLOAD_URL` | Public Windows EXE fallback URL; defaults to the GitHub release in `currentRelease.ts`. Setting it hides that file's size and checksum. |
+| `NEXT_PUBLIC_WINDOWS_MSI_URL` | Public Windows MSI fallback URL; defaults to the GitHub release in `currentRelease.ts`. Setting it hides that file's size and checksum. |
 | `NEXT_PUBLIC_WINDOWS_VERSION` | Version recorded for Windows download telemetry. |
 
-Mac and Windows download buttons use the Hostinger manifest when available. The manifest must contain the current version and the exact versioned `.dmg`, `.exe`, and `.msi` URLs on `sqlmate.io`; malformed or older manifests are ignored. Downloads never require an email signup; release updates are optional after the installer request.
+Mac and Windows download buttons use the Hostinger manifest when available. The manifest must contain the current version and the exact versioned `.dmg`, `.exe`, and `.msi` URLs on `sqlmate.io`; malformed or older manifests are ignored. Its optional `publishedAt` and `files.{macos,windows,windowsMsi}.{size,sha256}` are shown only when valid; a manifest for the same version without them keeps the values from `currentRelease.ts`. Downloads never require an email signup; release updates are optional after the installer request.
 
 Hostinger URLs and public GitHub release asset URLs are supported. For a versioned filename, use the specific release asset URL, for example `https://github.com/OWNER/REPOSITORY/releases/download/v0.6.0/SqlMate_0.6.0_x64-setup.exe` (replace the owner, repository, tag, and filename with the actual public release).
 
 A latest-release URL, `https://github.com/OWNER/REPOSITORY/releases/latest/download/sqlmate-setup.exe`, requires the same asset filename in every release. Public website visitors must be able to access the release without signing in. Do not embed a GitHub access token in a download URL.
 
-Fallback variables are baked into the static export, but the Hostinger manifest is not. Rebuild the site only when changing its code or fallback URLs.
+Fallback variables and `currentRelease.ts` are baked into the static export, but the Hostinger manifest is not.
 
 ## Checks
 
@@ -42,12 +42,19 @@ npm test
 npm run build
 ```
 
-The build fetches Geist fonts from Google Fonts and requires network access.
+The site uses each visitor's system fonts, so the build loads no web fonts and needs no network access.
+
+## After each sqlMate release
+
+1. Wait until the release workflow has published `/downloads/website-downloads.json` for the new version.
+2. Run `npm run sync-release`. It rewrites `src/app/currentRelease.ts` from the live manifest and refuses a manifest that is invalid, older than the current file, or without sizes, checksums and publish time. `npm run sync-release -- --from <file>` reads a local copy instead.
+3. Run `npm test`. With the sqlMate repository checked out next to this one, `engines.test.ts` compares the engine table in `src/app/engines.ts` with the app's own flags. Then it fails until `checkedAgainst` in that file names the new version: check each row's wording against the release (new engines, changed limits), then update it. The safety table in `src/app/safety.ts` is checked the same way against the app's labels.
+4. Commit the change, then build and upload as below.
 
 ## Hostinger upload
 
 1. Run `npm run build`.
-2. Upload the **contents** of `out/` to the website document root, including `_next/`, `release-notes/`, `support/`, `privacy/`, and image assets. Do not delete the existing `downloads/` directory; the release workflow owns its versioned installers and manifest.
+2. Upload the **contents** of `out/` to the website document root, including `_next/`, `download/`, `release-notes/` (with `feed.xml`), `support/`, `privacy/`, and image assets. Do not delete the existing `downloads/` directory; the release workflow owns its versioned installers and manifest.
 3. Confirm that `/downloads/website-downloads.json` points to the latest published release.
 4. Check each real installer link, the secondary pages, and download telemetry after upload.
 
@@ -55,6 +62,8 @@ The Next.js `start` script is not used for this static export. Preview the expor
 
 ## Structure
 
-`src/app/page.tsx` assembles the landing sections from `src/app/landing/`. `landing/landing.css` owns the landing design. `downloads.ts` is the installer configuration. `landingContent.ts` supplies the FAQ content and matching structured data. `releaseNotes.ts` supplies the Release Notes page; add each new release at the top. Download telemetry uses the existing first-party telemetry service; it never blocks the installer request.
+`src/app/page.tsx` assembles the home page from the sections in `src/app/home/`; `home/chapters.ts` holds the chapter text and screenshots. Every page renders inside `site/SiteShell.tsx` (header, footer and theme), and `src/app/globals.css` is the only stylesheet: a short reset, then tokens and components scoped to `.site`.
 
-The page uses the real app captures in `public/features/` (WebP, with PNG originals). Design references and browser captures are in `design-review/`; the final visual verification is recorded in `design-qa.md`.
+What the pages say comes from data files with tests: `engines.ts` (compared with the app's engine settings when the sqlMate repo sits next to this one), `safety.ts`, `shortcuts.ts`, `downloads.ts` and `currentRelease.ts` for the installers, `landingContent.ts` for the FAQ and its structured data, and `releaseNotes.ts` for the release notes page and `/release-notes/feed.xml`; add each new release at the top. `copyRules.ts` lists wording the site does not use. Download telemetry uses the existing first-party telemetry service; it never blocks the installer request.
+
+Screenshots are WebP captures of the app in `public/features/`.

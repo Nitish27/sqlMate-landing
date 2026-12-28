@@ -1,31 +1,6 @@
-export const GITHUB_URL = "https://github.com/Nitish27/sqlMate";
+import { fullSqlEngineList } from "./engines.ts";
 
-export const featureHighlights = [
-  {
-    id: "quick-open",
-    eyebrow: "01 / NAVIGATE",
-    title: "Find your next step in a keystroke.",
-    description: "Quick Open searches connections, databases, tables, tabs, saved queries, and recent history. Found SQL opens for review; it never runs automatically.",
-  },
-  {
-    id: "compare",
-    eyebrow: "02 / COMPARE",
-    title: "Spot drift without changing data.",
-    description: "Compare schemas or a bounded sample of primary-key-ordered rows across open connections to the same database engine. Both views are read-only; no migrations or synchronization are applied.",
-  },
-  {
-    id: "relationships",
-    eyebrow: "03 / EXPLORE",
-    title: "See how your tables connect.",
-    description: "A relationship map shows declared foreign keys. Follow a reference from a table cell into a separate, browse-only view, then return to your source.",
-  },
-  {
-    id: "inspect",
-    eyebrow: "04 / INSPECT",
-    title: "Read the whole value.",
-    description: "Inspect full cell content or search a JSON tree from table and query results. Sensitive values stay masked by default; raw copying asks for confirmation.",
-  },
-];
+export const GITHUB_URL = "https://github.com/Nitish27/sqlMate";
 
 export const faqs = [
   {
@@ -38,11 +13,11 @@ export const faqs = [
   },
   {
     question: "Which databases can I connect to?",
-    answer: "sqlMate supports PostgreSQL, MySQL, MariaDB, SQLite, and DuckDB. Connect to a database server or open a local SQLite or DuckDB file, then browse tables and write SQL in the same workspace. It also connects to Redis 6.0 and later and to Valkey: browse and edit keys, or run commands in a console. And to MongoDB 4.4 and later, including Atlas: browse and edit documents, run shell statements in a console, and export to JSON or CSV. Microsoft SQL Server and ClickHouse are available as read-only previews.",
+    answer: `sqlMate supports ${fullSqlEngineList()}. Connect to a database server or open a local SQLite or DuckDB file, then browse tables and write SQL in the same workspace. It also connects to Redis 6.0 and later and to Valkey: browse and edit keys, or run commands in a console. And to MongoDB 4.4 and later, including Atlas: browse and edit documents, run shell statements in a console, and export to JSON or CSV. Microsoft SQL Server and ClickHouse are available as read-only previews.`,
   },
   {
     question: "How are table edits saved?",
-    answer: "Row edits are staged instead of written immediately. Review your pending changes before committing them together. Table structure changes work the same way: the SQL is shown before anything runs. Safe mode blocks writes entirely.",
+    answer: "Row edits are staged instead of written immediately. Review your pending changes before committing them together. Table structure changes work the same way: the SQL is shown before anything runs. Read-only allows one read-only SELECT at a time and blocks row edits and other writes.",
   },
   {
     question: "Can I compare two databases?",
