@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import { formatReleaseDate } from "../formatting";
 import { releases } from "../releaseNotes";
 import { CopyButton } from "../site/CopyButton";
+import { PageRail } from "../site/PageRail";
 import { feedAlternate, links } from "../site/siteFacts";
 import { SiteShell } from "../site/SiteShell";
+import { runIn } from "../site/TopicItems";
 import { NewestDownload } from "./NewestDownload";
 
 const PAGE_URL = "https://sqlmate.io/release-notes/";
@@ -28,9 +30,6 @@ export const metadata: Metadata = {
 /** Text between backticks is code. */
 const withCode = (text: string) => text.split("`").map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part));
 
-/** Item titles are written without a full stop; on the page they run into the text. */
-const runIn = (itemTitle: string) => (/[.?!]$/.test(itemTitle) ? itemTitle : `${itemTitle}.`);
-
 export default function ReleaseNotesPage() {
   const newest = releases[0];
   const oldest = releases[releases.length - 1];
@@ -45,19 +44,11 @@ export default function ReleaseNotesPage() {
           </p>
         </header>
 
-        <div className="release-layout">
-          <nav className="version-rail" aria-label="Versions">
-            <ol>
-              {releases.map(({ version, date }) => (
-                <li key={version}>
-                  <a href={`#v${version}`}>
-                    <span className="version-rail-number">{version}</span>{" "}
-                    <span className="version-rail-date">{formatReleaseDate(date)}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+        <div className="rail-layout">
+          <PageRail
+            label="Versions"
+            items={releases.map(({ version, date }) => ({ href: `#v${version}`, title: version, note: formatReleaseDate(date) }))}
+          />
 
           <div className="release-list">
             {releases.map(({ version, date, summary, sections }) => (

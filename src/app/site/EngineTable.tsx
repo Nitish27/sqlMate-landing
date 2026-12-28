@@ -8,8 +8,15 @@ function Cell({ yes, children }: { yes: boolean; children: string }) {
   return <td className={yes ? undefined : "muted"}>{children}</td>;
 }
 
+interface EngineTableProps {
+  /** On /databases/, each engine name links to its section. */
+  rowHref?: (engineId: string) => string;
+  /** The link to /databases/ under the table; left out on that page. */
+  pageLink?: boolean;
+}
+
 /** Every engine and which tools work on it, in words. Below 640 px it scrolls inside its own box. */
-export function EngineTable() {
+export function EngineTable({ rowHref, pageLink = true }: EngineTableProps) {
   return (
     <div className="data-table">
       <div className="data-table-scroll" role="region" aria-label="Engines and their tools" tabIndex={0}>
@@ -28,7 +35,7 @@ export function EngineTable() {
           <tbody>
             {engines.map((engine) => (
               <tr key={engine.id}>
-                <th scope="row">{engineDisplayName(engine)}</th>
+                <th scope="row">{rowHref ? <a href={rowHref(engine.id)}>{engineDisplayName(engine)}</a> : engineDisplayName(engine)}</th>
                 <td className="muted">{engine.kind}</td>
                 <td>{engine.support === "full" ? "Full" : "Read-only preview"}</td>
                 <Cell yes={engine.structureEditor === "yes"}>{structureWords[engine.structureEditor]}</Cell>
@@ -41,7 +48,7 @@ export function EngineTable() {
       </div>
       <p className="data-table-foot">
         <span>{engineSummary(checkedAgainst)}</span>
-        <Link href="/databases/">Every engine and its limits</Link>
+        {pageLink && <Link href="/databases/">Every engine and its limits</Link>}
       </p>
     </div>
   );

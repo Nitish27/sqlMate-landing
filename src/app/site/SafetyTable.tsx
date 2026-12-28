@@ -2,8 +2,9 @@ import Link from "next/link";
 
 import { alwaysAsks, safetySettings } from "../safety";
 
-/** The three safety settings with the app's labels, then what asks first whatever the setting. */
-export function SafetyTable() {
+/** The three safety settings with the app's labels, then what asks first whatever the setting. On /safety/ the
+    note is left out: the page covers it in full. */
+export function SafetyTable({ note = true }: { note?: boolean }) {
   return (
     <>
       <div className="data-table">
@@ -34,11 +35,11 @@ export function SafetyTable() {
           </table>
         </div>
       </div>
-      <p className="section-note">
+      {note && <p className="section-note">
         {alwaysAsks.split(/\b(KEYS)\b/).map((part, index) => (part === "KEYS" ? <code key={index}>KEYS</code> : part))}{" "}
         For stronger protection, connect with a read-only database account.{" "}
         <Link href="/safety/">How the safety settings work</Link>
-      </p>
+      </p>}
     </>
   );
 }

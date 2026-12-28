@@ -2,6 +2,8 @@
 export const REQUIRED_ROUTES = [
   "index.html",
   "download/index.html",
+  "databases/index.html",
+  "safety/index.html",
   "support/index.html",
   "privacy/index.html",
   "release-notes/index.html",
