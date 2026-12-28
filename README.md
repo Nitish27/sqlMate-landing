@@ -54,7 +54,7 @@ The site uses each visitor's system fonts, so the build loads no web fonts and n
 ## Hostinger upload
 
 1. Run `npm run build`.
-2. Upload the **contents** of `out/` to the website document root, including `_next/`, `release-notes/`, `support/`, `privacy/`, and image assets. Do not delete the existing `downloads/` directory; the release workflow owns its versioned installers and manifest.
+2. Upload the **contents** of `out/` to the website document root, including `_next/`, `download/`, `release-notes/` (with `feed.xml`), `support/`, `privacy/`, and image assets. Do not delete the existing `downloads/` directory; the release workflow owns its versioned installers and manifest.
 3. Confirm that `/downloads/website-downloads.json` points to the latest published release.
 4. Check each real installer link, the secondary pages, and download telemetry after upload.
 
@@ -62,6 +62,8 @@ The Next.js `start` script is not used for this static export. Preview the expor
 
 ## Structure
 
-`src/app/page.tsx` assembles the landing sections from `src/app/landing/`. `landing/landing.css` owns the landing design. `downloads.ts` is the installer configuration. `landingContent.ts` supplies the FAQ content and matching structured data. `releaseNotes.ts` supplies the Release Notes page; add each new release at the top. Download telemetry uses the existing first-party telemetry service; it never blocks the installer request.
+`src/app/page.tsx` assembles the home page from the sections in `src/app/home/`; `home/chapters.ts` holds the chapter text and screenshots. Every page renders inside `site/SiteShell.tsx` (header, footer and theme), and `src/app/globals.css` is the only stylesheet: a short reset, then tokens and components scoped to `.site`.
 
-The page uses the real app captures in `public/features/` (WebP, with PNG originals). Design references and browser captures are in `design-review/`; the final visual verification is recorded in `design-qa.md`.
+What the pages say comes from data files with tests: `engines.ts` (compared with the app's engine settings when the sqlMate repo sits next to this one), `safety.ts`, `shortcuts.ts`, `downloads.ts` and `currentRelease.ts` for the installers, `landingContent.ts` for the FAQ and its structured data, and `releaseNotes.ts` for the release notes page and `/release-notes/feed.xml`; add each new release at the top. `copyRules.ts` lists wording the site does not use. Download telemetry uses the existing first-party telemetry service; it never blocks the installer request.
+
+Screenshots are WebP captures of the app in `public/features/`.

@@ -57,7 +57,7 @@ export function CopyButton({ text, label, targetId, idleText = "Copy", hiddenTex
       {state === "manual" && !targetId && (
         <input
           ref={box}
-          className="copy-box"
+          className="copy-field"
           readOnly
           value={text}
           size={text.length + 1}

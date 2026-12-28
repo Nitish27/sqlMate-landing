@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./site/site.css";
 
 import { themeScript } from "./theme";
 
@@ -52,7 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
-      <body className="antialiased">
+      <body>
         {children}
       </body>
     </html>
