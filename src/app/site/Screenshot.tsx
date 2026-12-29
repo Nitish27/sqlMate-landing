@@ -2,6 +2,16 @@ import { screenshotManifest } from "../screenshotManifest";
 import { FORMATS, WIDTHS, scaledHeight, shotPath, type Theme } from "../screenshots";
 import { RichText } from "./RichText";
 
+// How wide each layout shows its images (globals.css: a 1200 px container, gutters of about 4vw, a 5:7 split from
+// 960 px, pairs and columns from 880 px, the topic pages' 68ch text column from 960 px), so the browser fetches the
+// 1200 or the 2400 file to suit.
+export const SHOT_SIZES = {
+  split: "(min-width: 1280px) 672px, (min-width: 960px) 54vw, 92vw",
+  pair: "(min-width: 1280px) 584px, (min-width: 880px) 45vw, 92vw",
+  column: "(min-width: 1280px) 379px, (min-width: 880px) 29vw, 92vw",
+  topic: "(min-width: 960px) 685px, 92vw",
+};
+
 interface ScreenshotProps {
   /** A shot from screenshots.ts, such as "04-quick-open". */
   shot: string;

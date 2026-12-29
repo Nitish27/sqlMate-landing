@@ -4,13 +4,9 @@
  * README or code; each limit sits next to the feature it limits.
  */
 import { enginesWith } from "../engines.ts";
+import type { ShotImage } from "../screenshots.ts";
 
-/** A capture from screenshots.ts, with its alt text and caption. Its size comes from screenshotManifest.ts. */
-export interface ChapterImage {
-  shot: string;
-  alt: string;
-  caption: string;
-}
+export type ChapterImage = ShotImage;
 
 export interface Chapter {
   id: string;

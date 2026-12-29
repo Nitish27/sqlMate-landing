@@ -1,14 +1,6 @@
 import { RichText } from "../site/RichText";
-import { Screenshot } from "../site/Screenshot";
+import { SHOT_SIZES as SIZES, Screenshot } from "../site/Screenshot";
 import { chapters, type Chapter } from "./chapters";
-
-// How wide each layout shows its images (globals.css: a 1200 px container, gutters of about 4vw, a 5:7 split from
-// 960 px, pairs and columns from 880 px), so the browser fetches the 1200 or the 2400 file to suit.
-const SIZES = {
-  split: "(min-width: 1280px) 672px, (min-width: 960px) 54vw, 92vw",
-  pair: "(min-width: 1280px) 584px, (min-width: 880px) 45vw, 92vw",
-  column: "(min-width: 1280px) 379px, (min-width: 880px) 29vw, 92vw",
-};
 
 function Text({ chapter }: { chapter: Chapter }) {
   return (
