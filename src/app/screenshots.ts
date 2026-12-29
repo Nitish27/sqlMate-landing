@@ -13,6 +13,7 @@ export const FORMATS = ["avif", "webp"] as const;
 
 /** The shots the site shows. The converter makes files for these and no others. */
 export const SITE_SHOTS = [
+  // The home page's chapters.
   "16-bulk-import",
   "04-quick-open",
   "05-structure-editor",
@@ -21,6 +22,12 @@ export const SITE_SHOTS = [
   "12-redis-keys",
   "13-mongodb-document",
   "14-duckdb-query",
+  // The Safety page's topics.
+  "06-confirm-prompt",
+  "16-ssh-host-key",
+  "07-sensitive-data",
+  // The Databases page's sections.
+  "14-duckdb-parquet",
 ];
 
 /**
@@ -29,6 +36,13 @@ export const SITE_SHOTS = [
  * desktop behind the corner is left.
  */
 export const CORNER_RADIUS = 36;
+
+/** A capture shown on a page, with its alt text and caption. Its size comes from screenshotManifest.ts. */
+export interface ShotImage {
+  shot: string;
+  alt: string;
+  caption: string;
+}
 
 /** What the converter records for each shot: the size of the capture and the themes it was taken in. */
 export interface ShotEntry {

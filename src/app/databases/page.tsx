@@ -4,6 +4,7 @@ import { GITHUB_URL } from "../landingContent";
 import { EngineTable } from "../site/EngineTable";
 import { PageRail } from "../site/PageRail";
 import { RichText } from "../site/RichText";
+import { SHOT_SIZES, Screenshot } from "../site/Screenshot";
 import { SiteShell } from "../site/SiteShell";
 import { TopicItems } from "../site/TopicItems";
 import { TopicSources } from "../site/TopicSources";
@@ -43,6 +44,7 @@ export default function DatabasesPage() {
                   {section.releaseChecks && ` Release checks run against ${joinNames(section.releaseChecks)}.`}
                 </p>
                 <p className="topic-intro"><RichText text={section.intro} /></p>
+                {section.image && <Screenshot {...section.image} sizes={SHOT_SIZES.topic} />}
                 <h3>What works</h3>
                 <TopicItems items={section.works} />
                 {section.notYet.length > 0 && (

@@ -6,6 +6,7 @@
  */
 
 import { GITHUB_URL } from "./landingContent.ts";
+import type { ShotImage } from "./screenshots.ts";
 
 export interface TopicItem {
   /** Runs into the text, with a full stop added. */
@@ -25,6 +26,8 @@ export interface DatabaseSection {
   engineIds: string[];
   status: "Full support" | "Read-only preview";
   intro: string;
+  /** A capture shown after the intro. */
+  image?: ShotImage;
   /** Servers the release checks start, as smoke/README.md names them. */
   releaseChecks?: string[];
   works: TopicItem[];
@@ -122,6 +125,11 @@ export const databaseSections: DatabaseSection[] = [
     engineIds: ["duckdb"],
     status: "Full support",
     intro: "Open an existing `.duckdb` file to run any SQL, filter and edit rows, inspect query plans, import CSV and SQL files, and export tables as CSV, JSON, SQL, or Parquet.",
+    image: {
+      shot: "14-duckdb-parquet",
+      alt: "Exporting the sales table of a DuckDB file, with Parquet chosen as the format.",
+      caption: "Exporting `main.sales` from a local DuckDB file, with **Parquet** chosen.",
+    },
     works: [
       {
         title: "The safety setting opens the file",

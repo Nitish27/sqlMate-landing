@@ -7,11 +7,14 @@
 import type { TopicItem, TopicSource } from "./databaseDetails.ts";
 import { enginesWith } from "./engines.ts";
 import { GITHUB_URL } from "./landingContent.ts";
+import type { ShotImage } from "./screenshots.ts";
 
 export interface SafetyTopic {
   id: string;
   title: string;
   intro: string;
+  /** A capture shown after the intro. */
+  image?: ShotImage;
   items: TopicItem[];
   sources: TopicSource[];
 }
@@ -25,6 +28,11 @@ export const safetyTopics: SafetyTopic[] = [
     id: "settings",
     title: "Safety settings",
     intro: "Every connection has one of three safety settings. New connections that can write start on **Confirm queries & writes**. Change it for each connection in its settings.",
+    image: {
+      shot: "06-confirm-prompt",
+      alt: "sqlMate asking for confirmation before an UPDATE runs on the Larkspur Cycles production database, showing the connection and the statement.",
+      caption: "An `UPDATE` on Larkspur production waits for review: the connection, its tag, the database, and the statement, with **Cancel** and **Run**.",
+    },
     items: [
       { title: "Read-only", text: "Allows one read-only `SELECT` at a time and blocks row edits and other writes. For stronger protection, connect with a read-only database account." },
       { title: "Confirm queries & writes", text: "Shows you the target and the SQL before anything runs." },
@@ -75,6 +83,11 @@ export const safetyTopics: SafetyTopic[] = [
     id: "ssh",
     title: "SSH host keys",
     intro: "sqlMate checks the server's host key before it sends SSH credentials.",
+    image: {
+      shot: "16-ssh-host-key",
+      alt: "sqlMate showing the SSH server's key for a new Larkspur Cycles connection and asking whether to trust it, before any credentials are sent.",
+      caption: "A server that is not in `known_hosts`: its key, **Trust this key**, and a field for a fingerprint from your administrator.",
+    },
     items: [
       { title: "Servers you know", text: "If `~/.ssh/known_hosts` already has the server's key, as it does after you have connected with `ssh`, sqlMate trusts it without asking." },
       { title: "New servers", text: "sqlMate shows the key. Choose **Trust this key** if you expected to reach this server, or paste a SHA256 fingerprint from your administrator and choose **Compare**." },
@@ -103,6 +116,11 @@ export const safetyTopics: SafetyTopic[] = [
     id: "masking",
     title: "Sensitive data",
     intro: "Columns that look like secrets are masked in table and query results.",
+    image: {
+      shot: "07-sensitive-data",
+      alt: "The suppliers table with its api_key column masked by default.",
+      caption: "The `api_key` column of `suppliers`, masked by default. Hold the eye beside a value to see it.",
+    },
     items: [
       { title: "Revealing", text: "Hold the eye control to reveal one value, or use a column's eye toggle to correct a guess or to mask an alias." },
       { title: "Exports", text: "Exported query results redact likely-sensitive and masked columns, even if you revealed them in the grid." },

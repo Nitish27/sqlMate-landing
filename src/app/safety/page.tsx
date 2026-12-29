@@ -1,6 +1,7 @@
 import { safetyTopics } from "../safetyTopics";
 import { PageRail } from "../site/PageRail";
 import { RichText } from "../site/RichText";
+import { SHOT_SIZES, Screenshot } from "../site/Screenshot";
 import { SafetyTable } from "../site/SafetyTable";
 import { SiteShell } from "../site/SiteShell";
 import { TopicItems } from "../site/TopicItems";
@@ -34,6 +35,7 @@ export default function SafetyPage() {
               <section key={topic.id} id={topic.id} className="topic" aria-labelledby={`${topic.id}-title`}>
                 <h2 id={`${topic.id}-title`}>{topic.title}</h2>
                 <p className="topic-intro"><RichText text={topic.intro} /></p>
+                {topic.image && <Screenshot {...topic.image} sizes={SHOT_SIZES.topic} />}
                 <TopicItems items={topic.items} />
                 <TopicSources sources={topic.sources} />
               </section>
