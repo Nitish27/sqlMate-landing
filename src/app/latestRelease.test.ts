@@ -12,10 +12,13 @@ test("the first sentence ends at the first full stop followed by a space", () =>
 test("the newest release, its date, and its first three items", () => {
   const latest = latestRelease(releases);
   assert.equal(latest.version, releases[0].version);
-  assert.equal(latest.date, "26 December 2026");
+  assert.equal(latest.date, "30 December 2026");
   assert.equal(latest.summary, releases[0].summary);
   assert.equal(latest.items.length, 3);
-  assert.deepEqual(latest.items[0], { title: "Connect", text: "Choose MongoDB in the connection picker, or paste a `mongodb://` or `mongodb+srv://` URL." });
+  assert.deepEqual(latest.items[0], {
+    title: "The light theme reaches every dialog",
+    text: "Dialogs, pickers and panels that stayed dark in the light theme, or showed text too pale to read on white, now take their colours from the theme.",
+  });
 });
 
 test("it counts the releases in the newest one's month", () => {

@@ -23,6 +23,29 @@ interface Release {
 /** Newest first. */
 export const releases: Release[] = [
   {
+    version: "0.24.1",
+    date: "2026-12-30",
+    summary: "A fix release. The light theme now reaches every dialog and the title bar, file databases show their file name instead of their full path, and Quick Open lists each query once.",
+    sections: [
+      {
+        title: "Fixed",
+        items: [
+          { title: "The light theme reaches every dialog", text: "Dialogs, pickers and panels that stayed dark in the light theme, or showed text too pale to read on white, now take their colours from the theme. That includes the connection editor and its SSH host key check, the Choose a database and Open Connection pickers, the Export Table dialog and the pending-edits banner. Selected Redis keys are tinted, their focus outline is no longer a black box, and six accent buttons now change colour on hover." },
+          { title: "The title bar matches Light and Dark", text: "Choosing Light or Dark now sets the window’s title bar to match. Before, the title bar followed macOS, so Light had a dark title bar while the Mac was in Dark mode. System still follows your computer’s setting." },
+          { title: "File databases show their file name", text: "The toolbar, Quick Open, and the Import and Export dialogs now show a DuckDB or SQLite database by its file name, such as `sales_2026.duckdb`, instead of its full path with your home folder in it. The toolbar shows the full path when you hold the pointer over the name, and a search in Quick Open still matches it." },
+          { title: "Quick Open lists each query once", text: "Quick Open now lists a query once for each connection and database, at its latest run. Before, a query run four times took four rows. The History sidebar still keeps every run." },
+          { title: "The toolbar keeps the database name readable", text: "In a narrow window, the names in the toolbar now end in an ellipsis instead of shrinking to nothing, and the connection name gives way before the database name. When the toolbar is narrower still, it hides the table name, which the active tab shows, and then the connection name, which its colour dot and tag still identify." },
+          { title: "Each engine has its own badge in Open Connection", text: "The Open Connection picker now shows each engine’s own badge, as the welcome screen does. Before, Redis and MongoDB had SQLite’s badge, and MySQL and SQL Server both showed “MS”." },
+          { title: "Relationship Map cards line up", text: "Every table card in the Relationship Map now starts at the top, so titles line up however many columns a table has. The “+N more columns” line no longer runs into the bottom of its card." },
+          { title: "JSON search shows what is inside a match", text: "In the cell inspector, a match in the JSON tree now lists everything inside it. Before, a matched object showed as open with nothing under it. The tree’s top line is named after the column, as in “checklist: Object (6 keys)”." },
+          { title: "No blue ring around a whole dialog", text: "On macOS, a dialog no longer draws a blue focus ring around its whole box, as Schema Compare did after a second Compare. Buttons and fields inside keep their focus rings." },
+          { title: "Redis stream IDs stay on one line", text: "In a Redis stream, each entry ID now stays on one line instead of wrapping at its hyphen." },
+          { title: "Counts and labels", text: "Counts of one use the singular: “1 column difference” in Schema Compare and its migration preview, “1 changed field” in Data Compare, and “1 matching key or value” in the cell inspector. A table with no differences says “No column differences”, and Data Compare’s range fields read “Lower bound” and “Upper bound”." },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.24.0",
     date: "2026-12-26",
     summary: "sqlMate now connects to MongoDB: browse collections, edit documents with a check that nobody changed them first, run shell statements in a console, and export to JSON or CSV.",
