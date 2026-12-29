@@ -37,6 +37,18 @@ function metadataProblems(route: string, html: string): string[] {
   ].filter((problem): problem is string => problem !== null);
 }
 
+/** Every image file on this site that a page's <img> and <source> elements name, in src or srcset, once each. */
+export function localImages(html: string): string[] {
+  const paths = new Set<string>();
+  for (const tag of [...tags(html, "img"), ...tags(html, "source")]) {
+    const src = attribute(tag, "src");
+    const srcset = attribute(tag, "srcset") ?? attribute(tag, "srcSet");
+    const candidates = [src, ...(srcset?.split(",").map((entry) => entry.trim().split(/\s+/)[0]) ?? [])];
+    for (const path of candidates) if (path?.startsWith("/") && !path.startsWith("//")) paths.add(path);
+  }
+  return [...paths];
+}
+
 export function checkPage(route: string, html: string): string[] {
   const problems: string[] = [];
 

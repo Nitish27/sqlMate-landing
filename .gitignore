@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Captures of the app for the site's screenshots (npm run screenshots); only the README is committed.
+/screenshots/*
+!/screenshots/README.md

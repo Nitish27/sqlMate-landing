@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { currentRelease } from "./currentRelease.ts";
@@ -54,4 +55,13 @@ test("the app's structured data: version and date from the release, no rating", 
 
   const faq = structuredData.find((entry) => entry["@type"] === "FAQPage") as { mainEntity: unknown[] };
   assert.equal(faq.mainEntity.length, faqs.length);
+});
+
+test("the sharing image is a 1200 × 630 PNG in public/, from screenshot 01", () => {
+  assert.equal(shareImage.url, "/og.png");
+  const png = readFileSync(new URL(`../../public${shareImage.url}`, import.meta.url));
+  assert.equal(png.toString("latin1", 1, 4), "PNG");
+  assert.deepEqual({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) }, { width: 1200, height: 630 });
+  assert.deepEqual({ width: shareImage.width, height: shareImage.height }, { width: 1200, height: 630 });
+  assert.match(shareImage.alt, /Larkspur/);
 });
