@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
-import { REQUIRED_ROUTES, checkPage } from "../src/app/builtPages.ts";
+import { REQUIRED_ROUTES, checkPage, localImages } from "../src/app/builtPages.ts";
 
 const outDir = process.argv[2] ?? "out";
 if (!existsSync(outDir)) {
@@ -18,7 +18,12 @@ const htmlFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: t
 
 const problems = [
   ...REQUIRED_ROUTES.filter((route) => !existsSync(join(outDir, route))).map((route) => `${route}: missing from ${outDir}/`),
-  ...htmlFiles(outDir).flatMap((file) => checkPage(relative(outDir, file), readFileSync(file, "utf8"))),
+  ...htmlFiles(outDir).flatMap((file) => {
+    const route = relative(outDir, file);
+    const html = readFileSync(file, "utf8");
+    const missing = localImages(html).filter((path) => !existsSync(join(outDir, decodeURI(path))));
+    return [...checkPage(route, html), ...missing.map((path) => `${route}: names ${path}, which is not in ${outDir}/`)];
+  }),
 ];
 
 if (problems.length > 0) {

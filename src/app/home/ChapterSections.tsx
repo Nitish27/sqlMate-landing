@@ -2,6 +2,14 @@ import { RichText } from "../site/RichText";
 import { Screenshot } from "../site/Screenshot";
 import { chapters, type Chapter } from "./chapters";
 
+// How wide each layout shows its images (globals.css: a 1200 px container, gutters of about 4vw, a 5:7 split from
+// 960 px, pairs and columns from 880 px), so the browser fetches the 1200 or the 2400 file to suit.
+const SIZES = {
+  split: "(min-width: 1280px) 672px, (min-width: 960px) 54vw, 92vw",
+  pair: "(min-width: 1280px) 584px, (min-width: 880px) 45vw, 92vw",
+  column: "(min-width: 1280px) 379px, (min-width: 880px) 29vw, 92vw",
+};
+
 function Text({ chapter }: { chapter: Chapter }) {
   return (
     <>
@@ -31,7 +39,7 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
           <Text chapter={chapter} />
         </div>
         <div className="chapter-pair">
-          {chapter.images?.map((shot) => <Screenshot key={shot.src} {...shot} />)}
+          {chapter.images?.map((image) => <Screenshot key={image.shot} {...image} sizes={SIZES.pair} />)}
         </div>
       </>
     );
@@ -49,33 +57,11 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
                 <RichText text={column.text} />
               </p>
               <p className="chapter-note">{column.limit}</p>
+              {column.image && <Screenshot {...column.image} sizes={SIZES.column} />}
             </div>
           ))}
         </div>
       </>
-    );
-  }
-
-  if (chapter.layout === "code" && chapter.code) {
-    return (
-      <div className="chapter-split">
-        <div className="chapter-text">
-          {heading}
-          <Text chapter={chapter} />
-        </div>
-        <figure className="chapter-code">
-          <div className="code-panel">
-            <div className="code-panel-head">
-              <span>{chapter.code.title}</span>
-              <span className="muted">{chapter.code.detail}</span>
-            </div>
-            <pre>
-              <code>{chapter.code.text}</code>
-            </pre>
-          </div>
-          <figcaption>{chapter.code.caption}</figcaption>
-        </figure>
-      </div>
     );
   }
 
@@ -96,7 +82,7 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
         {heading}
         <Text chapter={chapter} />
       </div>
-      <Screenshot {...image} />
+      <Screenshot {...image} sizes={SIZES.split} />
     </div>
   );
 }

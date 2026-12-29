@@ -776,33 +776,27 @@ button, input, select, textarea {
 
 .site .chapter-column { display: grid; align-content: start; gap: var(--space-2); }
 .site .chapter-column h3 { margin-bottom: var(--space-1); }
+.site .chapter-column .shot { margin-top: var(--space-3); }
 
-/* ---------- Screenshots and code panels ---------- */
-
-.site .shot { display: grid; gap: var(--space-3); margin: 0; }
-.site .shot img { width: 100%; border: 1px solid var(--rule); border-radius: 12px; }
-.site .shot figcaption,
-.site .chapter-code figcaption { max-width: 40rem; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.site .shot-dark { display: none; }
-[data-theme="dark"] .site .shot-light { display: none; }
-[data-theme="dark"] .site .shot-dark { display: block; }
-
-.site .chapter-code { display: grid; gap: var(--space-3); margin: 0; min-width: 0; }
-.site .code-panel { overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius-l); background: var(--surface); }
-
-.site .code-panel-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 13px;
-  font-weight: 600;
+/* Side by side, the columns share their rows (title, text, limit, screenshot), so the screenshots line up however
+   long the text above them is. */
+@media (min-width: 880px) {
+  .site .chapter-column:has(> .shot) { grid-row: span 4; grid-template-rows: subgrid; }
 }
 
-.site .code-panel-head .muted { font-weight: 400; }
-.site .code-panel pre { padding: 14px; border: 0; border-radius: 0; font-size: 13px; line-height: 1.7; }
+/* ---------- Screenshots ---------- */
+
+.site .shot { display: grid; align-content: start; gap: var(--space-3); margin: 0; min-width: 0; }
+.site .shot picture { display: block; }
+/* npm run screenshots cuts the window's corners to a radius of 36 px in a 2876 × 1800 capture (1.25% of the
+   width, 2% of the height); the border follows that curve at any size. */
+.site .shot img { width: 100%; border: 1px solid var(--rule); border-radius: calc(1.25% + 1px) / calc(2% + 1px); }
+.site .shot figcaption { max-width: 40rem; color: var(--muted); font-size: 14px; line-height: 1.5; }
+/* One <picture> per theme. These outrank `.site .shot picture` above, so the other theme's is never shown, and
+   its lazy image never fetched. */
+.site .shot .shot-dark { display: none; }
+[data-theme="dark"] .site .shot .shot-light { display: none; }
+[data-theme="dark"] .site .shot .shot-dark { display: block; }
 
 /* ---------- Keys, AI and shortcuts ---------- */
 

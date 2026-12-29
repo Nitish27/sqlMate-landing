@@ -3,11 +3,13 @@ import test from "node:test";
 
 import { heroMessage, heroRows, pendingStatements } from "./heroModel.ts";
 
+// As sqlMate's footer writes them (screenshot 01): the new value quoted, and the row matched on its key and on
+// the value that was loaded.
 test("the three edited totals become three UPDATE statements, in row order", () => {
   assert.deepEqual(pendingStatements(heroRows), [
-    'UPDATE "public"."orders" SET "total" = 95.00 WHERE "id" = 4817;',
-    'UPDATE "public"."orders" SET "total" = 55.00 WHERE "id" = 4819;',
-    'UPDATE "public"."orders" SET "total" = 98.40 WHERE "id" = 4821;',
+    `UPDATE "public"."orders" SET "total" = '95.00' WHERE "id" = 4817 AND "total" = '85.00';`,
+    `UPDATE "public"."orders" SET "total" = '55.00' WHERE "id" = 4818 AND "total" = '60.00';`,
+    `UPDATE "public"."orders" SET "total" = '98.40' WHERE "id" = 4819 AND "total" = '45.00';`,
   ]);
 });
 

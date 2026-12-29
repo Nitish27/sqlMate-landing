@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://sqlmate.io";
 
 /** What a shared link shows, on every page, until Plan 8's first screenshot replaces it. */
+/** Cut from screenshot 01 by `npm run screenshots`. */
 export const shareImage = {
-  url: "/features/schema-compare.webp",
-  width: 1598,
-  height: 984,
-  alt: "sqlMate Schema Compare showing the differences between two versions of a fictional shop database",
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "sqlMate with the orders table of the Larkspur Cycles staging database open. Three totals are edited, and the footer shows the three UPDATE statements waiting to be committed.",
 };
 
 const feedAlternate = { "application/rss+xml": [{ url: "/release-notes/feed.xml", title: "sqlMate release notes" }] };
