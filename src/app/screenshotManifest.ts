@@ -12,6 +12,6 @@ export const screenshotManifest: Record<string, ShotEntry> = {
   "14-duckdb-query": { capture: { width: 2876, height: 1800 }, themes: ["light", "dark"] },
   "06-confirm-prompt": { capture: { width: 2876, height: 1800 }, themes: ["light", "dark"] },
   "16-ssh-host-key": { capture: { width: 2876, height: 1800 }, themes: ["light", "dark"] },
-  "07-sensitive-data": { capture: { width: 2876, height: 1800 }, themes: ["light"] },
+  "07-sensitive-data": { capture: { width: 2876, height: 1800 }, themes: ["light", "dark"] },
   "14-duckdb-parquet": { capture: { width: 2876, height: 1800 }, themes: ["light", "dark"] },
 };

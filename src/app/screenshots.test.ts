@@ -96,15 +96,9 @@ test("every image on a page has alt text and a caption", () => {
   }
 });
 
-// Shown in its light capture in both themes until the dark one is retaken (the first had a toast on screen).
-// When the retake is converted this test fails: take the shot out of this list.
-const awaitingDark = new Set(["07-sensitive-data"]);
-
 test("every site shot was converted, in both themes", () => {
   assert.deepEqual(Object.keys(screenshotManifest).sort(), [...SITE_SHOTS].sort());
-  for (const [shot, entry] of Object.entries(screenshotManifest)) {
-    assert.deepEqual(entry.themes, awaitingDark.has(shot) ? ["light"] : ["light", "dark"], shot);
-  }
+  for (const [shot, entry] of Object.entries(screenshotManifest)) assert.deepEqual(entry.themes, ["light", "dark"], shot);
 });
 
 test("every converted file is in public/ at its size, and nothing else is", () => {
