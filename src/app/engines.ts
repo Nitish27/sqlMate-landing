@@ -24,7 +24,7 @@ export interface Engine {
 }
 
 /** The sqlMate release these rows were last checked against. */
-export const checkedAgainst = "0.24.0";
+export const checkedAgainst = "0.24.1";
 
 const previewLimit = "Read-only preview: browse tables and run bounded SELECT queries. No edits.";
 
