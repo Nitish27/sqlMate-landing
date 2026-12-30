@@ -1,10 +1,10 @@
 // Written by `npm run sync-release` from https://sqlmate.io/downloads/website-downloads.json. Do not edit by hand.
 export const currentRelease = {
-  version: "0.24.0",
-  publishedAt: "2026-12-26T12:28:10Z",
+  version: "0.24.1",
+  publishedAt: "2026-12-30T05:31:14Z",
   files: {
-    macos: { size: 78091523, sha256: "2d57d1b4b4274aea1ab0e4127526fb0e272a2115f69486342838921a90464684" },
-    windows: { size: 22815044, sha256: "a1abd7c5197757344b3d02d9061bfe95842d0b16316099d39b69e541b9ad9fb1" },
-    windowsMsi: { size: 32866304, sha256: "bbec68606e0c0845750876139d4342c64d2b553eb31baf75510ef37c3574bcaf" },
+    macos: { size: 78085283, sha256: "bd21057a75fe8069061b931a2327b40f0203f6a06708573a4853e2dddbd441b4" },
+    windows: { size: 22810511, sha256: "30c12749faa2b7fa8d0c0362f21902cbbf29482f5c8885e26567f286cc650d9f" },
+    windowsMsi: { size: 32854016, sha256: "fd93985680c79da09066beb053494bba949b47db38f2e4ac6253d603985ad5d8" },
   },
 } as const;
