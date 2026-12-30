@@ -20,14 +20,4 @@ export const featuredOn: FeaturedBadge[] = [
     width: 148,
     height: 40,
   },
-  {
-    // Its free launch requires a badge or link on the home page or in the footer.
-    name: "Fazier",
-    href: "https://fazier.com/launches/sqlmate.io",
-    alt: "Launched on Fazier",
-    images: { light: "/badges/fazier-light.svg", dark: "/badges/fazier-dark.svg" },
-    // Drawn at 103×44; shown at Twelve Tools' 40 px height so the row lines up.
-    width: 94,
-    height: 40,
-  },
 ];
