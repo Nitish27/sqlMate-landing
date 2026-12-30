@@ -20,4 +20,13 @@ export const featuredOn: FeaturedBadge[] = [
     width: 148,
     height: 40,
   },
+  {
+    name: "Turbo0",
+    href: "https://turbo0.com/item/sqlmate",
+    alt: "Listed on Turbo0",
+    images: { light: "/badges/turbo0-light.svg", dark: "/badges/turbo0-dark.svg" },
+    // Drawn at 481.56×160.97; shown at the row's 40 px height.
+    width: 120,
+    height: 40,
+  },
 ];
