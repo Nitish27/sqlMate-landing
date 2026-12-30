@@ -33,11 +33,18 @@ test("0.21.0 warns about the data problems of earlier versions first", () => {
   assert.equal(release.sections[0].title, "Please check your data");
 });
 
-test("0.24.1 is the newest release, and its fixes start with the light theme", () => {
+test("0.24.2 is the newest release, and it starts with the usage data switch", () => {
   const [newest] = releases;
-  assert.equal(newest.version, "0.24.1");
-  assert.equal(newest.sections[0].title, "Fixed");
-  assert.equal(newest.sections[0].items[0].title, "The light theme reaches every dialog");
+  assert.equal(newest.version, "0.24.2");
+  assert.equal(newest.sections[0].title, "New");
+  assert.equal(newest.sections[0].items[0].title, "Turn usage data off");
+});
+
+test("0.24.1's fixes start with the light theme", () => {
+  const release = releases.find(({ version }) => version === "0.24.1");
+  assert.ok(release);
+  assert.equal(release.sections[0].title, "Fixed");
+  assert.equal(release.sections[0].items[0].title, "The light theme reaches every dialog");
 });
 
 test("0.24.0 introduces MongoDB first", () => {

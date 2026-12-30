@@ -29,6 +29,6 @@ export const faqs = [
   },
   {
     question: "Does my database traffic go through sqlMate servers?",
-    answer: "No. Database connections go directly from your device to your database. Optional AI requests are handled separately by the configured provider. Limited first-party usage telemetry is described in the privacy policy.",
+    answer: "No. Database connections go directly from your device to your database. Optional AI requests are handled separately by the configured provider. Limited usage data, which you can turn off in Preferences > Privacy, is described in the privacy policy.",
   },
 ];

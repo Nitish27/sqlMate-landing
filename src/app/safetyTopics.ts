@@ -153,18 +153,19 @@ export const safetyTopics: SafetyTopic[] = [
       { title: "Update checks", text: "Five seconds after it starts, sqlMate asks GitHub Releases whether there is a newer version. Updates are signed; you can read the release notes and choose **Later**." },
       {
         title: "Usage pings",
-        text: "When it starts, and every three minutes while it runs, the app sends a random installation ID, the app version, the operating system, and how it was distributed to sqlMate's own telemetry service. Never database contents, queries, or hostnames.",
+        text: "When it starts, and every three minutes while it runs, the app sends a random installation ID, the app version, the operating system, and how it was installed to sqlMate's own telemetry service, which keeps no IP addresses. Never database contents, queries, or hostnames. From version 0.24.2, turn it off in **Preferences > Privacy**, or set `DO_NOT_TRACK=1`.",
       },
       { title: "AI requests", text: "Only when you use the assistant, only to the provider you chose, and only after you have seen the request." },
       {
         title: "This website",
-        text: "Records which download button was clicked, for which installer and version. If you sign up for release notes, it keeps your email address and the usage you chose.",
+        text: "Records which download button was clicked, for which installer and version. If you sign up for release notes, it keeps your email address and the usage you chose. Both go to the same telemetry service, which keeps no IP addresses.",
       },
     ],
     sources: [
       privacy("sections 2, 3 and 5"),
       { label: "In-app updates (docs/updates.md)", href: `${GITHUB_URL}/blob/main/docs/updates.md` },
       { label: "The app's telemetry code (telemetry.rs)", href: `${GITHUB_URL}/blob/main/src-tauri/src/core/telemetry.rs` },
+      { label: "The telemetry service's code and what it stores (sqlMate-telemetry)", href: `${GITHUB_URL}-telemetry#what-is-stored` },
     ],
   },
 ];

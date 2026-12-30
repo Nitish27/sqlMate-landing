@@ -16,8 +16,8 @@ test("the newest release, its date, and its first three items", () => {
   assert.equal(latest.summary, releases[0].summary);
   assert.equal(latest.items.length, 3);
   assert.deepEqual(latest.items[0], {
-    title: "The light theme reaches every dialog",
-    text: "Dialogs, pickers and panels that stayed dark in the light theme, or showed text too pale to read on white, now take their colours from the theme.",
+    title: "Turn usage data off",
+    text: "Preferences > Privacy has a new Send usage data switch.",
   });
 });
 
