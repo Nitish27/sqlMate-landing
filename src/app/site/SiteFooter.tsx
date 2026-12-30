@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+
+import { featuredOn } from "../featuredOn";
 
 import { links, maker, releaseLine } from "./siteFacts";
 import { ThemeControl } from "./ThemeControl";
@@ -39,6 +42,16 @@ export function SiteFooter() {
             sqlMate is made by <a href={maker.github}>{maker.name}</a>. Open source under the MIT License.
           </p>
           <p><Link href="/release-notes/">{releaseLine}</Link></p>
+          <ul className="site-badges" aria-label="sqlMate is listed on">
+            {featuredOn.map(({ name, href, images, width, height }) => (
+              <li key={href}>
+                <a href={href}>
+                  <Image className="badge-light" src={images.light} alt={`Featured on ${name}`} width={width} height={height} unoptimized />
+                  <Image className="badge-dark" src={images.dark} alt={`Featured on ${name}`} width={width} height={height} unoptimized />
+                </a>
+              </li>
+            ))}
+          </ul>
           <ThemeControl />
         </div>
       </div>
