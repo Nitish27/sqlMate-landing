@@ -43,11 +43,11 @@ export function SiteFooter() {
           </p>
           <p><Link href="/release-notes/">{releaseLine}</Link></p>
           <ul className="site-badges" aria-label="sqlMate is listed on">
-            {featuredOn.map(({ name, href, images, width, height }) => (
+            {featuredOn.map(({ href, alt, images, width, height }) => (
               <li key={href}>
                 <a href={href}>
-                  <Image className="badge-light" src={images.light} alt={`Featured on ${name}`} width={width} height={height} unoptimized />
-                  <Image className="badge-dark" src={images.dark} alt={`Featured on ${name}`} width={width} height={height} unoptimized />
+                  <Image className="badge-light" src={images.light} alt={alt} width={width} height={height} unoptimized />
+                  <Image className="badge-dark" src={images.dark} alt={alt} width={width} height={height} unoptimized />
                 </a>
               </li>
             ))}

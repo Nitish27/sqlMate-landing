@@ -462,7 +462,7 @@ button, input, select, textarea {
 .site .site-colophon p { max-width: 44ch; }
 
 /* Directory badges: each image follows the site's theme, and only the shown one is fetched. */
-.site .site-footer .site-badges { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.site .site-footer .site-badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .site .site-badges a { display: block; line-height: 0; border-radius: 8px; }
 .site .site-badges img { display: block; }
 .site .site-badges .badge-dark { display: none; }
