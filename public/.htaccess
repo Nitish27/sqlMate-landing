@@ -1,0 +1,3 @@
+# Content types for the screenshot formats. Without these, the server sends .avif as text/plain.
+AddType image/avif .avif
+AddType image/webp .webp

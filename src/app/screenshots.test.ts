@@ -120,3 +120,14 @@ test("every converted file is in public/ at its size, and nothing else is", () =
   const present = readdirSync(publicFile("/screenshots")).map((name) => `/screenshots/${name}`);
   assert.deepEqual(present.filter((path) => !expected.has(path)), []);
 });
+
+// LiteSpeed on Hostinger sends .avif as text/plain unless told otherwise.
+test("the server is told each screenshot format's content type", () => {
+  const htaccess = new URL("../../public/.htaccess", import.meta.url);
+  assert.ok(existsSync(htaccess), "public/.htaccess is missing");
+  const types = new Map(
+    [...readFileSync(htaccess, "utf8").matchAll(/^\s*AddType\s+(\S+)\s+(.+)$/gim)].flatMap(([, type, extensions]) =>
+      extensions.trim().split(/\s+/).map((extension) => [extension.replace(/^\./, ""), type] as const)),
+  );
+  for (const format of FORMATS) assert.equal(types.get(format), `image/${format}`, format);
+});
