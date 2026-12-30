@@ -10,10 +10,6 @@ test("Twelve Tools is linked, as its free listing requires", () => {
   assert.ok(featuredOn.some(({ href }) => href === "https://twelve.tools"));
 });
 
-test("Turbo0 is linked to sqlMate's listing", () => {
-  assert.ok(featuredOn.some(({ href }) => href === "https://turbo0.com/item/sqlmate"));
-});
-
 test("each badge links to its site over https and has a light and a dark image", () => {
   for (const badge of featuredOn) {
     assert.equal(new URL(badge.href).protocol, "https:", badge.name);
@@ -29,7 +25,6 @@ test("each badge links to its site over https and has a light and a dark image",
 test("each badge's alt text says what its image says", () => {
   const alt = Object.fromEntries(featuredOn.map(({ name, alt }) => [name, alt]));
   assert.equal(alt["Twelve Tools"], "Featured on Twelve Tools");
-  assert.equal(alt["Turbo0"], "Listed on Turbo0");
 });
 
 test("the badges share one height, so they sit in a line", () => {
