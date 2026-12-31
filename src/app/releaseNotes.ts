@@ -23,6 +23,21 @@ interface Release {
 /** Newest first. */
 export const releases: Release[] = [
   {
+    version: "0.24.2",
+    date: "2026-12-31",
+    summary: "Usage data now has an off switch, in Preferences > Privacy.",
+    sections: [
+      {
+        title: "New",
+        items: [
+          { title: "Turn usage data off", text: "Preferences > Privacy has a new Send usage data switch. Turning it off stops usage data at once, and sqlMate keeps the choice, so it sends nothing when it next starts either. Usage data stays on until you turn it off." },
+          { title: "DO_NOT_TRACK is respected", text: "If `DO_NOT_TRACK` is set to `1` in the environment sqlMate starts with, or in its per-user `.env` file, sqlMate sends no usage data. The switch then shows as off and says why." },
+          { title: "See what is sent", text: "The Privacy panel lists what usage data holds: a random installation ID, the sqlMate version, your operating system, and how sqlMate was installed. It never holds database contents or query results, your queries, or hostnames, usernames or passwords." },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.24.1",
     date: "2026-12-30",
     summary: "A fix release. The light theme now reaches every dialog and the title bar, file databases show their file name instead of their full path, and Quick Open lists each query once.",

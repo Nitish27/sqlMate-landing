@@ -2,11 +2,11 @@ import { SiteShell } from "../site/SiteShell";
 import { links } from "../site/siteFacts";
 import { pageMetadata } from "../pageMetadata";
 
-const pageDescription = "Read how sqlMate handles locally stored settings and credentials, direct database connections, optional AI requests, and limited first-party usage telemetry.";
+const pageDescription = "Read how sqlMate handles locally stored settings and credentials, direct database connections, optional AI requests, and limited usage data you can turn off.";
 
 export const metadata = pageMetadata({ path: "/privacy/", title: "Privacy policy", description: pageDescription });
 
-const updatedOn = "27 December 2026";
+const updatedOn = "31 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -59,10 +59,29 @@ export default function PrivacyPage() {
             <h2 id="tracking">5. Tracking and advertising</h2>
             <p>
               sqlMate does not use third-party advertising SDKs and does not sell your personal information.
-              The desktop app is not designed for cross-app tracking. The sqlMate website and desktop app may
-              collect limited first-party telemetry such as download-button clicks, anonymous installation identifiers,
-              app version, platform, and activity timestamps to understand product usage. This telemetry is not used
-              for advertising and does not include database contents, query text, or saved hostnames.
+              The desktop app is not designed for cross-app tracking.
+            </p>
+            <p>
+              When the desktop app starts, and every three minutes while it runs, it sends sqlMate&rsquo;s own telemetry
+              service a random installation ID, the app version, your operating system, and how the app was installed.
+              The service records when each installation was first and last seen. This usage data is not used for
+              advertising and never includes database contents, query results, query text, hostnames, usernames, or
+              passwords.
+            </p>
+            <p>
+              From version 0.24.2 you can turn usage data off in <strong>Preferences &gt; Privacy</strong>. sqlMate also
+              sends none when <code>DO_NOT_TRACK=1</code> is set in the environment it starts with, or in its per-user{" "}
+              <code>.env</code> file (on macOS, <code>~/Library/Application Support/com.sqlmate.db/.env</code>; on
+              Windows, <code>%APPDATA%\com.sqlmate.db\.env</code>), read when sqlMate starts.
+            </p>
+            <p>
+              The website records which download button was clicked, for which installer and version.
+            </p>
+            <p>
+              The telemetry service keeps no IP addresses, and nothing derived from them. It runs on Cloudflare Workers,
+              so Cloudflare sees the IP address of each connection, as any host does; the service does not log requests.
+              Its code, including what it stores, is public in{" "}
+              <a href={`${links.github}-telemetry#what-is-stored`}>sqlMate-telemetry<span aria-hidden="true"> ↗</span></a>.
             </p>
             <p>
               If you voluntarily sign up for product updates on the website, we collect the email address and

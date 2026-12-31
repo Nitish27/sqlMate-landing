@@ -6,12 +6,12 @@ import { downloads, type Downloads } from "./downloads.ts";
 
 test("one macOS row and two Windows rows, with names, sizes and checksums", () => {
   const rows = fileRows(downloads);
-  assert.deepEqual(rows.macos.map(({ kind, fileName, size }) => [kind, fileName, size]), [["Disk image", "SqlMate_0.24.1_universal.dmg", "78.1 MB"]]);
+  assert.deepEqual(rows.macos.map(({ kind, fileName, size }) => [kind, fileName, size]), [["Disk image", "SqlMate_0.24.2_universal.dmg", "78.1 MB"]]);
   assert.deepEqual(rows.windows.map(({ kind, fileName, size }) => [kind, fileName, size]), [
-    ["Setup program", "SqlMate_0.24.1_x64-setup.exe", "22.8 MB"],
-    ["MSI package", "SqlMate_0.24.1_x64_en-US.msi", "32.9 MB"],
+    ["Setup program", "SqlMate_0.24.2_x64-setup.exe", "22.8 MB"],
+    ["MSI package", "SqlMate_0.24.2_x64_en-US.msi", "32.8 MB"],
   ]);
-  assert.equal(rows.macos[0].sha256, "bd21057a75fe8069061b931a2327b40f0203f6a06708573a4853e2dddbd441b4");
+  assert.equal(rows.macos[0].sha256, "d781cd6beee7c26994818e4edee24cc08275d10f3c60321e115e5a32b208e393");
 });
 
 test("a file without known details shows none, and a missing link has no file name", () => {
@@ -28,7 +28,7 @@ test("a file without known details shows none, and a missing link has no file na
 
 test("the check commands name the files on offer", () => {
   assert.deepEqual(checkCommands(downloads), {
-    macos: "shasum -a 256 ~/Downloads/SqlMate_0.24.1_universal.dmg",
-    windows: "Get-FileHash $HOME\\Downloads\\SqlMate_0.24.1_x64-setup.exe",
+    macos: "shasum -a 256 ~/Downloads/SqlMate_0.24.2_universal.dmg",
+    windows: "Get-FileHash $HOME\\Downloads\\SqlMate_0.24.2_x64-setup.exe",
   });
 });
