@@ -46,8 +46,14 @@ export function SiteFooter() {
             {featuredOn.map(({ href, alt, images, width, height }) => (
               <li key={href}>
                 <a href={href}>
-                  <Image className="badge-light" src={images.light} alt={alt} width={width} height={height} unoptimized />
-                  <Image className="badge-dark" src={images.dark} alt={alt} width={width} height={height} unoptimized />
+                  {images.light === images.dark ? (
+                    <Image src={images.light} alt={alt} width={width} height={height} unoptimized />
+                  ) : (
+                    <>
+                      <Image className="badge-light" src={images.light} alt={alt} width={width} height={height} unoptimized />
+                      <Image className="badge-dark" src={images.dark} alt={alt} width={width} height={height} unoptimized />
+                    </>
+                  )}
                 </a>
               </li>
             ))}

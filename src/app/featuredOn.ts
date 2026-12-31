@@ -4,7 +4,10 @@ export interface FeaturedBadge {
   href: string;
   /** The words on the badge image, for screen readers. */
   alt: string;
-  /** Copies of the directory's own badge (SVG or PNG) in public/badges/, so visitors' browsers never fetch from its site. */
+  /**
+   * Copies of the directory's own badge (SVG or PNG) in public/badges/, so visitors' browsers never fetch from its site.
+   * The same file for both themes is shown once, whatever the theme.
+   */
   images: { light: string; dark: string };
   width: number;
   height: number;
@@ -27,6 +30,15 @@ export const featuredOn: FeaturedBadge[] = [
     alt: "Featured on Nick Launches",
     images: { light: "/badges/nick-launches-light.png", dark: "/badges/nick-launches-dark.png" },
     width: 171,
+    height: 40,
+  },
+  {
+    // Its free listing requires this link. It has no dark badge; this one brings its own light background.
+    name: "ShipOrSleep",
+    href: "https://shiporsleep.com/",
+    alt: "Listed on ShipOrSleep",
+    images: { light: "/badges/shiporsleep.svg", dark: "/badges/shiporsleep.svg" },
+    width: 136,
     height: 40,
   },
 ];
