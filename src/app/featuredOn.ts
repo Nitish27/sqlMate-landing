@@ -4,7 +4,7 @@ export interface FeaturedBadge {
   href: string;
   /** The words on the badge image, for screen readers. */
   alt: string;
-  /** Copies of the directory's own badge in public/badges/, so visitors' browsers never fetch from its site. */
+  /** Copies of the directory's own badge (SVG or PNG) in public/badges/, so visitors' browsers never fetch from its site. */
   images: { light: string; dark: string };
   width: number;
   height: number;
@@ -18,6 +18,15 @@ export const featuredOn: FeaturedBadge[] = [
     alt: "Featured on Twelve Tools",
     images: { light: "/badges/twelve-tools-light.svg", dark: "/badges/twelve-tools-dark.svg" },
     width: 148,
+    height: 40,
+  },
+  {
+    // Its free listing requires this badge on the home page, and checks for it.
+    name: "Nick Launches",
+    href: "https://nicklaunches.com/products/sqlmate/",
+    alt: "Featured on Nick Launches",
+    images: { light: "/badges/nick-launches-light.png", dark: "/badges/nick-launches-dark.png" },
+    width: 171,
     height: 40,
   },
 ];
