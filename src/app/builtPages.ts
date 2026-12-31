@@ -19,6 +19,7 @@ export const REQUIRED_ROUTES = [
   "safety/index.html",
   "support/index.html",
   "privacy/index.html",
+  "code-signing/index.html",
   "release-notes/index.html",
   "release-notes/feed.xml",
   "404.html",
