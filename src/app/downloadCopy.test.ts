@@ -10,17 +10,17 @@ test("the button names the visitor's platform; anything else is offered macOS", 
   assert.equal(downloadLabel("other"), "Download for macOS");
 });
 
-test("macOS line with the checked-in 0.24.1 release", () => {
+test("macOS line with the checked-in 0.24.2 release", () => {
   assert.equal(
     requirementLine("macos", downloads),
-    "Version 0.24.1, released 30 December 2026. Universal app for Apple silicon and Intel, 78.1 MB. Requires macOS 10.13 or later.",
+    "Version 0.24.2, released 31 December 2026. Universal app for Apple silicon and Intel, 78.1 MB. Requires macOS 10.13 or later.",
   );
 });
 
 test("Windows line says the installer is not code-signed", () => {
   assert.equal(
     requirementLine("windows", downloads),
-    "Version 0.24.1, released 30 December 2026. Installer for 64-bit Windows, 22.8 MB. It is not code-signed yet, so Windows may warn about an unknown publisher.",
+    "Version 0.24.2, released 31 December 2026. Installer for 64-bit Windows, 22.8 MB. It is not code-signed yet, so Windows may warn about an unknown publisher.",
   );
 });
 

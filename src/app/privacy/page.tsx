@@ -6,7 +6,7 @@ const pageDescription = "Read how sqlMate handles locally stored settings and cr
 
 export const metadata = pageMetadata({ path: "/privacy/", title: "Privacy policy", description: pageDescription });
 
-const updatedOn = "30 December 2026";
+const updatedOn = "31 December 2026";
 
 export default function PrivacyPage() {
   return (

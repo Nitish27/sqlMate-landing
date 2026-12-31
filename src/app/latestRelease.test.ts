@@ -12,7 +12,7 @@ test("the first sentence ends at the first full stop followed by a space", () =>
 test("the newest release, its date, and its first three items", () => {
   const latest = latestRelease(releases);
   assert.equal(latest.version, releases[0].version);
-  assert.equal(latest.date, "30 December 2026");
+  assert.equal(latest.date, "31 December 2026");
   assert.equal(latest.summary, releases[0].summary);
   assert.equal(latest.items.length, 3);
   assert.deepEqual(latest.items[0], {

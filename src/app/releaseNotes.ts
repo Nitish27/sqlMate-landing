@@ -24,7 +24,7 @@ interface Release {
 export const releases: Release[] = [
   {
     version: "0.24.2",
-    date: "2026-12-30",
+    date: "2026-12-31",
     summary: "Usage data now has an off switch, in Preferences > Privacy.",
     sections: [
       {
