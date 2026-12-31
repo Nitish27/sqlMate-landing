@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
-import { REQUIRED_ROUTES, checkPage, localImages } from "../src/app/builtPages.ts";
+import { REQUIRED_ROUTES, checkPage, isPage, localImages } from "../src/app/builtPages.ts";
 
 const outDir = process.argv[2] ?? "out";
 if (!existsSync(outDir)) {
@@ -15,10 +15,12 @@ const htmlFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: t
   if (entry.isDirectory()) return entry.name === "_next" ? [] : htmlFiles(path);
   return entry.name.endsWith(".html") ? [path] : [];
 });
+// Ownership files are .html too, but not pages.
+const pages = htmlFiles(outDir).filter((file) => isPage(relative(outDir, file)));
 
 const problems = [
   ...REQUIRED_ROUTES.filter((route) => !existsSync(join(outDir, route))).map((route) => `${route}: missing from ${outDir}/`),
-  ...htmlFiles(outDir).flatMap((file) => {
+  ...pages.flatMap((file) => {
     const route = relative(outDir, file);
     const html = readFileSync(file, "utf8");
     const missing = localImages(html).filter((path) => !existsSync(join(outDir, decodeURI(path))));
@@ -31,4 +33,4 @@ if (problems.length > 0) {
   for (const problem of problems) console.error(`  ${problem}`);
   process.exit(1);
 }
-console.log(`check:pages: ${htmlFiles(outDir).length} pages checked, no problems`);
+console.log(`check:pages: ${pages.length} pages checked, no problems`);
