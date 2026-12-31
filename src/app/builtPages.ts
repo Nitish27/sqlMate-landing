@@ -1,4 +1,17 @@
 // Checks run on the built site (out/) by `npm run check:pages`. Each later task adds its route here.
+
+/**
+ * Files other sites fetch to confirm we own sqlmate.io. Each sits in public/ exactly as the site gave it, must
+ * stay online to stay verified, and is not a page: the page checks below do not apply to it.
+ */
+export const OWNERSHIP_FILES = [
+  // VerifiedDR (domain rating and directory listings).
+  "verifieddr-site-verification.html",
+];
+
+/** Whether a built .html file is one of the site's pages, as opposed to an ownership file. */
+export const isPage = (route: string) => !OWNERSHIP_FILES.includes(route);
+
 export const REQUIRED_ROUTES = [
   "index.html",
   "download/index.html",
@@ -11,6 +24,7 @@ export const REQUIRED_ROUTES = [
   "404.html",
   "sitemap.xml",
   "robots.txt",
+  ...OWNERSHIP_FILES,
 ];
 
 const SITE_URL = "https://sqlmate.io";
