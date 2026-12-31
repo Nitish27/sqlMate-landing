@@ -28,6 +28,14 @@ test("the footer links to the policy, so every page names it, the home and downl
   assert.match(source("./site/SiteFooter.tsx"), /<Link href="\/code-signing\/">Code signing policy<\/Link>/);
 });
 
+test("the download page names SignPath Foundation for Windows code signing, as SignPath's application asks", () => {
+  const downloadPage = source("./download/DownloadFiles.tsx").replace(/\s+/g, " ");
+  assert.match(
+    downloadPage,
+    /Windows code signing will be provided free by the SignPath Foundation, starting with the first release after they set up the project\. See the <Link href="\/code-signing\/">code signing policy<\/Link>\./,
+  );
+});
+
 test("the page is built, checked and listed in the sitemap", () => {
   assert.ok(REQUIRED_ROUTES.includes("code-signing/index.html"));
   assert.match(source("./sitemap.ts"), /\$\{baseUrl\}\/code-signing\//);
