@@ -6,11 +6,12 @@ import { featuredOn } from "./featuredOn.ts";
 
 const publicFile = (path: string) => new URL(`../../public${path}`, import.meta.url);
 
-test("Twelve Tools, Nick Launches, ShipOrSleep and neeed are linked, as their free listings require", () => {
+test("every directory whose free listing requires a link is linked", () => {
   assert.ok(featuredOn.some(({ href }) => href === "https://twelve.tools"));
   assert.ok(featuredOn.some(({ href }) => href === "https://nicklaunches.com/products/sqlmate/"));
   assert.ok(featuredOn.some(({ href }) => href === "https://shiporsleep.com/"));
   assert.ok(featuredOn.some(({ href }) => href === "https://neeed.directory"));
+  assert.ok(featuredOn.some(({ href }) => href === "https://vibecodinglist.com/projects/sqlmate?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=sqlmate"));
 });
 
 test("each badge links to its site over https and has an image for each theme", () => {
@@ -30,6 +31,7 @@ test("each badge's alt text says what its image says", () => {
   assert.equal(alt["Nick Launches"], "Featured on Nick Launches");
   assert.equal(alt["ShipOrSleep"], "Listed on ShipOrSleep");
   assert.equal(alt["neeed"], "Featured on neeed");
+  assert.equal(alt["VibeCodingList"], "Featured on VibeCodingList");
 });
 
 test("the badges share one height, so they sit in a line", () => {

@@ -50,4 +50,13 @@ export const featuredOn: FeaturedBadge[] = [
     width: 126,
     height: 40,
   },
+  {
+    // Its free listing requires this link; the tracking tags are its own, so its stats credit the badge.
+    name: "VibeCodingList",
+    href: "https://vibecodinglist.com/projects/sqlmate?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=sqlmate",
+    alt: "Featured on VibeCodingList",
+    images: { light: "/badges/vibecodinglist-light.png", dark: "/badges/vibecodinglist-dark.png" },
+    width: 157,
+    height: 40,
+  },
 ];
