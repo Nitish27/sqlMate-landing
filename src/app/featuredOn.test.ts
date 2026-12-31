@@ -6,10 +6,11 @@ import { featuredOn } from "./featuredOn.ts";
 
 const publicFile = (path: string) => new URL(`../../public${path}`, import.meta.url);
 
-test("Twelve Tools, Nick Launches and ShipOrSleep are linked, as their free listings require", () => {
+test("Twelve Tools, Nick Launches, ShipOrSleep and neeed are linked, as their free listings require", () => {
   assert.ok(featuredOn.some(({ href }) => href === "https://twelve.tools"));
   assert.ok(featuredOn.some(({ href }) => href === "https://nicklaunches.com/products/sqlmate/"));
   assert.ok(featuredOn.some(({ href }) => href === "https://shiporsleep.com/"));
+  assert.ok(featuredOn.some(({ href }) => href === "https://neeed.directory"));
 });
 
 test("each badge links to its site over https and has an image for each theme", () => {
@@ -28,6 +29,7 @@ test("each badge's alt text says what its image says", () => {
   assert.equal(alt["Twelve Tools"], "Featured on Twelve Tools");
   assert.equal(alt["Nick Launches"], "Featured on Nick Launches");
   assert.equal(alt["ShipOrSleep"], "Listed on ShipOrSleep");
+  assert.equal(alt["neeed"], "Featured on neeed");
 });
 
 test("the badges share one height, so they sit in a line", () => {
