@@ -41,4 +41,13 @@ export const featuredOn: FeaturedBadge[] = [
     width: 136,
     height: 40,
   },
+  {
+    // Its free listing requires this link.
+    name: "neeed",
+    href: "https://neeed.directory",
+    alt: "Featured on neeed",
+    images: { light: "/badges/neeed-light.svg", dark: "/badges/neeed-dark.svg" },
+    width: 126,
+    height: 40,
+  },
 ];
