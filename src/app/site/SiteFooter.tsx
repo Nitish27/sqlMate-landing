@@ -28,7 +28,7 @@ export function SiteFooter() {
             <li><Link href="/support/">Support</Link></li>
             <li><a href={links.newIssue}>Report a bug<Away /></a></li>
             <li><Link href="/privacy/">Privacy</Link></li>
-            <li><Link href="/code-signing/">Code signing policy</Link></li>
+            <li><Link href="/code-signing/">Code signing</Link></li>
           </ul>
         </nav>
         <nav aria-labelledby="footer-project">

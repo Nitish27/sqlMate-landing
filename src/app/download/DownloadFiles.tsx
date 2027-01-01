@@ -44,10 +44,6 @@ export function DownloadFiles() {
             The installers are not code-signed yet, so Microsoft Defender SmartScreen may say &ldquo;Windows protected your PC&rdquo;. If you
             downloaded the installer from this page or from GitHub Releases, choose <strong>More info</strong>, then <strong>Run anyway</strong>.
           </p>
-          <p>
-            Windows code signing will be provided free by the SignPath Foundation, starting with the first release after they set up
-            the project. See the <Link href="/code-signing/">code signing policy</Link>.
-          </p>
         </div>
       </section>
 
