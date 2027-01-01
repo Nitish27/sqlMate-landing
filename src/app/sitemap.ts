@@ -8,8 +8,8 @@ const baseUrl = "https://sqlmate.io";
 const latestRelease = new Date(`${releases[0].date}T00:00:00.000Z`);
 // The support and privacy text last changed on this day.
 const pagesChanged = new Date("2026-12-27T00:00:00.000Z");
-// The code signing policy's text last changed on this day.
-const codeSigningChanged = new Date("2026-12-31T00:00:00.000Z");
+// The code signing page's text last changed on this day.
+const codeSigningChanged = new Date("2027-01-01T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
